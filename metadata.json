@@ -1,0 +1,6 @@
+{
+  "name": "Boreal Ridge Timber",
+  "description": "Canadian timber and kiln-dried lumber export company supplying FSC and PEFC certified softwoods and hardwoods from British Columbia to international ports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

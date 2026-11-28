@@ -5,12 +5,14 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 
 // Fonts are bundled in app/fonts (latin, variable weight) so the build
-// never has to download them from Google Fonts.
+// never has to download them from Google Fonts. Licenses: app/fonts/*-OFL.txt
 const fraunces = localFont({
   src: './fonts/fraunces-latin-var.woff2',
   weight: '500 700',
   variable: '--font-display',
   display: 'swap',
+  // Serif font: size the fallback against a serif, as next/font/google did.
+  adjustFontFallback: 'Times New Roman',
 });
 
 const plusJakarta = localFont({

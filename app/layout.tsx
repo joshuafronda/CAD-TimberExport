@@ -86,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body
         suppressHydrationWarning
-        className="font-sans bg-[#f7f8f7] text-[#111916] min-h-screen flex flex-col"
+        className="font-sans bg-white text-ink min-h-screen flex flex-col"
       >
         <script
           type="application/ld+json"

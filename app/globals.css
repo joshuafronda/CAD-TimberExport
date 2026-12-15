@@ -1,6 +1,27 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@theme {
+  --color-ink: #111916;
+  --color-body: #43504a;
+  --color-muted: #5d6b64;
+  --color-line: #d3dcd6;
+  --color-mist: #eef1ef;
+  --color-forest: #1b4d3e;
+  --color-forest-deep: #13382c;
+  --color-forest-soft: #d5e5dd;
+  --color-spruce: #d7bc99;
+  --color-night: #0f1714;
+  --color-night-body: #b4c0ba;
+  --color-night-muted: #95a49c;
+  --color-danger: #991b1b;
+  --color-danger-line: #fecaca;
+  --color-danger-soft: #fef2f2;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -9,8 +30,8 @@
   }
 
   body {
-    background-color: #f7f8f7;
-    color: #111916;
+    background-color: #ffffff;
+    color: var(--color-ink);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }

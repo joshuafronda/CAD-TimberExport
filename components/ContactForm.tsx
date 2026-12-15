@@ -54,19 +54,19 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="bg-white border border-[#111916]/12 rounded-xl p-8">
+      <div className="bg-white border border-ink/12 rounded-sm p-8">
         <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-lg bg-[#e8f2ed] text-[#1b4d3e] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-sm bg-mist text-forest flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-display text-xl font-semibold text-[#111916]">
+            <h3 className="font-display text-xl font-semibold text-ink">
               Message Received
             </h3>
-            <p className="mt-2 text-sm text-[#4a5651] leading-relaxed">
+            <p className="mt-2 text-sm text-body leading-relaxed">
               Thank you for contacting Tidemark Timber. Our Vancouver office has received your
               inquiry (Reference{' '}
-              <span className="font-mono font-semibold text-[#111916]">{referenceId}</span>) and
+              <span className="font-mono font-semibold text-ink">{referenceId}</span>) and
               will reply within one business day.
             </p>
             <button
@@ -81,7 +81,7 @@ export default function ContactForm() {
                   message: '',
                 });
               }}
-              className="mt-5 px-4 py-2 text-sm font-medium text-[#1b4d3e] bg-[#e8f2ed] rounded-md hover:bg-[#dcebe3] transition-colors"
+              className="mt-5 px-4 py-2 text-sm font-medium text-forest bg-mist rounded-sm hover:bg-line transition-colors"
             >
               Send Another Message
             </button>
@@ -94,13 +94,13 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-[#111916]/12 rounded-xl p-6 sm:p-8 space-y-5"
+      className="bg-white border border-ink/12 rounded-sm p-6 sm:p-8 space-y-5"
       noValidate
     >
       {status === 'error' && (
         <div
           role="alert"
-          className="flex items-start gap-3 p-4 rounded-lg bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-sm"
+          className="flex items-start gap-3 p-4 rounded-sm bg-danger-soft border border-danger-line text-danger text-sm"
         >
           <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
           <span>{errorMessage}</span>
@@ -109,8 +109,8 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="contact-name" className="block text-sm font-medium text-[#111916] mb-1.5">
-            Full Name <span className="text-[#991b1b]">*</span>
+          <label htmlFor="contact-name" className="block text-sm font-medium text-ink mb-1.5">
+            Full Name <span className="text-danger">*</span>
           </label>
           <input
             id="contact-name"
@@ -120,13 +120,13 @@ export default function ContactForm() {
             value={formData.fullName}
             onChange={handleChange}
             placeholder="Your full name"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="block text-sm font-medium text-[#111916] mb-1.5">
-            Email Address <span className="text-[#991b1b]">*</span>
+          <label htmlFor="contact-email" className="block text-sm font-medium text-ink mb-1.5">
+            Email Address <span className="text-danger">*</span>
           </label>
           <input
             id="contact-email"
@@ -136,14 +136,14 @@ export default function ContactForm() {
             value={formData.email}
             onChange={handleChange}
             placeholder="name@company.com"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="contact-company" className="block text-sm font-medium text-[#111916] mb-1.5">
+          <label htmlFor="contact-company" className="block text-sm font-medium text-ink mb-1.5">
             Company / Organization
           </label>
           <input
@@ -153,12 +153,12 @@ export default function ContactForm() {
             value={formData.companyName}
             onChange={handleChange}
             placeholder="Optional"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-subject" className="block text-sm font-medium text-[#111916] mb-1.5">
+          <label htmlFor="contact-subject" className="block text-sm font-medium text-ink mb-1.5">
             Inquiry Topic
           </label>
           <select
@@ -166,7 +166,7 @@ export default function ContactForm() {
             name="subject"
             value={formData.subject}
             onChange={handleChange}
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest"
           >
             <option value="General Export Inquiry">General Export Inquiry</option>
             <option value="Port Logistics & Freight">Port Logistics &amp; Freight</option>
@@ -177,8 +177,8 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-medium text-[#111916] mb-1.5">
-          Message <span className="text-[#991b1b]">*</span>
+        <label htmlFor="contact-message" className="block text-sm font-medium text-ink mb-1.5">
+          Message <span className="text-danger">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -188,14 +188,14 @@ export default function ContactForm() {
           value={formData.message}
           onChange={handleChange}
           placeholder="How can our Canadian timber export team assist you?"
-          className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]"
+          className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#1b4d3e] rounded-md hover:bg-[#13382c] disabled:opacity-60 transition-colors min-h-[44px] cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-forest rounded-sm hover:bg-forest-deep disabled:opacity-60 transition-colors min-h-[44px] cursor-pointer"
       >
         {status === 'submitting' ? (
           <>

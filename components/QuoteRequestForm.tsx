@@ -90,40 +90,40 @@ export default function QuoteRequestForm({
 
   if (status === 'success' && confirmation) {
     return (
-      <div className="bg-white border border-[#111916]/12 rounded-xl p-8 sm:p-10">
+      <div className="bg-white border border-ink/12 rounded-sm p-8 sm:p-10">
         <div className="flex items-start gap-4">
-          <div className="w-11 h-11 rounded-lg bg-[#e8f2ed] text-[#1b4d3e] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-sm bg-mist text-forest flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-medium text-[#1b4d3e] mb-1">
+            <p className="text-xs font-medium text-forest mb-1">
               Quotation Request Submitted
             </p>
-            <h3 className="font-display text-2xl font-semibold text-[#111916]">
+            <h3 className="font-display text-2xl font-semibold text-ink">
               Thank you, {formData.fullName}.
             </h3>
-            <p className="mt-2 text-sm text-[#4a5651] leading-relaxed max-w-xl">
+            <p className="mt-2 text-sm text-body leading-relaxed max-w-xl">
               Your export quotation inquiry has been logged and an email notification has been
               dispatched to our Vancouver Export Desk at{' '}
-              <span className="font-medium text-[#111916]">{confirmation.dispatchedTo}</span>. A
+              <span className="font-medium text-ink">{confirmation.dispatchedTo}</span>. A
               senior timber trader will respond within one business day with FOB/CIF vessel pricing
               and mill availability.
             </p>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-[#f7f8f7] rounded-lg border border-[#111916]/8 text-sm">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-white rounded-sm border border-ink/8 text-sm">
               <div>
-                <span className="block text-xs text-[#5d6b64]">Reference Number</span>
-                <span className="font-mono font-semibold text-[#111916] tabular-nums">
+                <span className="block text-xs text-muted">Reference Number</span>
+                <span className="font-mono font-semibold text-ink tabular-nums">
                   {confirmation.referenceId}
                 </span>
               </div>
               <div>
-                <span className="block text-xs text-[#5d6b64]">Selected Species</span>
-                <span className="font-medium text-[#111916]">{formData.woodSpecies}</span>
+                <span className="block text-xs text-muted">Selected Species</span>
+                <span className="font-medium text-ink">{formData.woodSpecies}</span>
               </div>
               <div>
-                <span className="block text-xs text-[#5d6b64]">Requested Volume</span>
-                <span className="font-medium text-[#111916]">{formData.quantity}</span>
+                <span className="block text-xs text-muted">Requested Volume</span>
+                <span className="font-medium text-ink">{formData.quantity}</span>
               </div>
             </div>
 
@@ -134,7 +134,7 @@ export default function QuoteRequestForm({
                 setConfirmation(null);
                 setFormData((prev) => ({ ...prev, quantity: '', message: '' }));
               }}
-              className="mt-6 inline-flex items-center px-4 py-2.5 text-sm font-medium text-[#1b4d3e] bg-[#e8f2ed] rounded-md hover:bg-[#dcebe3] transition-colors"
+              className="mt-6 inline-flex items-center px-4 py-2.5 text-sm font-medium text-forest bg-mist rounded-sm hover:bg-line transition-colors"
             >
               Submit Another Quote Inquiry
             </button>
@@ -147,13 +147,13 @@ export default function QuoteRequestForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-[#111916]/12 rounded-xl p-6 sm:p-8 lg:p-10 space-y-8"
+      className="bg-white border border-ink/12 rounded-sm p-6 sm:p-8 lg:p-10 space-y-8"
       noValidate
     >
       {status === 'error' && (
         <div
           role="alert"
-          className="flex items-start gap-3 p-4 rounded-lg bg-[#fef2f2] border border-[#fecaca] text-[#991b1b] text-sm"
+          className="flex items-start gap-3 p-4 rounded-sm bg-danger-soft border border-danger-line text-danger text-sm"
         >
           <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
           <div>
@@ -165,13 +165,13 @@ export default function QuoteRequestForm({
 
       {/* Section 1: Customer & Company Details */}
       <div>
-        <h2 className="font-display text-xl font-semibold text-[#111916] pb-3 border-b border-[#111916]/10">
-          01. Buyer &amp; Company Information
+        <h2 className="font-display text-xl font-semibold text-ink pb-3 border-b border-ink/10">
+          Buyer &amp; Company Information
         </h2>
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="quote-fullName" className="block text-sm font-medium text-[#111916] mb-1.5">
-              Full Name <span className="text-[#991b1b]">*</span>
+            <label htmlFor="quote-fullName" className="block text-sm font-medium text-ink mb-1.5">
+              Full Name <span className="text-danger">*</span>
             </label>
             <input
               id="quote-fullName"
@@ -181,13 +181,13 @@ export default function QuoteRequestForm({
               value={formData.fullName}
               onChange={handleChange}
               placeholder="Kenji Takahashi"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             />
           </div>
 
           <div>
-            <label htmlFor="quote-email" className="block text-sm font-medium text-[#111916] mb-1.5">
-              Business Email <span className="text-[#991b1b]">*</span>
+            <label htmlFor="quote-email" className="block text-sm font-medium text-ink mb-1.5">
+              Business Email <span className="text-danger">*</span>
             </label>
             <input
               id="quote-email"
@@ -197,13 +197,13 @@ export default function QuoteRequestForm({
               value={formData.email}
               onChange={handleChange}
               placeholder="procurement@pacificbuild.jp"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             />
           </div>
 
           <div>
-            <label htmlFor="quote-companyName" className="block text-sm font-medium text-[#111916] mb-1.5">
-              Company Name <span className="text-[#991b1b]">*</span>
+            <label htmlFor="quote-companyName" className="block text-sm font-medium text-ink mb-1.5">
+              Company Name <span className="text-danger">*</span>
             </label>
             <input
               id="quote-companyName"
@@ -213,12 +213,12 @@ export default function QuoteRequestForm({
               value={formData.companyName}
               onChange={handleChange}
               placeholder="Pacific Timber Trading Co., Ltd."
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             />
           </div>
 
           <div>
-            <label htmlFor="quote-phone" className="block text-sm font-medium text-[#111916] mb-1.5">
+            <label htmlFor="quote-phone" className="block text-sm font-medium text-ink mb-1.5">
               Telephone / WhatsApp
             </label>
             <input
@@ -228,13 +228,13 @@ export default function QuoteRequestForm({
               value={formData.phone}
               onChange={handleChange}
               placeholder="+81 3-5555-0142"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             />
           </div>
 
           <div>
-            <label htmlFor="quote-country" className="block text-sm font-medium text-[#111916] mb-1.5">
-              Destination Country <span className="text-[#991b1b]">*</span>
+            <label htmlFor="quote-country" className="block text-sm font-medium text-ink mb-1.5">
+              Destination Country <span className="text-danger">*</span>
             </label>
             <input
               id="quote-country"
@@ -244,12 +244,12 @@ export default function QuoteRequestForm({
               value={formData.country}
               onChange={handleChange}
               placeholder="Japan, Germany, United Arab Emirates..."
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             />
           </div>
 
           <div>
-            <label htmlFor="quote-destinationPort" className="block text-sm font-medium text-[#111916] mb-1.5">
+            <label htmlFor="quote-destinationPort" className="block text-sm font-medium text-ink mb-1.5">
               Preferred Destination Port
             </label>
             <input
@@ -259,7 +259,7 @@ export default function QuoteRequestForm({
               value={formData.destinationPort}
               onChange={handleChange}
               placeholder="Yokohama, Rotterdam, Jebel Ali..."
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             />
           </div>
         </div>
@@ -267,20 +267,20 @@ export default function QuoteRequestForm({
 
       {/* Section 2: Timber Specifications */}
       <div>
-        <h2 className="font-display text-xl font-semibold text-[#111916] pb-3 border-b border-[#111916]/10">
-          02. Timber &amp; Volume Specifications
+        <h2 className="font-display text-xl font-semibold text-ink pb-3 border-b border-ink/10">
+          Timber &amp; Volume Specifications
         </h2>
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="quote-productCategory" className="block text-sm font-medium text-[#111916] mb-1.5">
-              Product Category <span className="text-[#991b1b]">*</span>
+            <label htmlFor="quote-productCategory" className="block text-sm font-medium text-ink mb-1.5">
+              Product Category <span className="text-danger">*</span>
             </label>
             <select
               id="quote-productCategory"
               name="productCategory"
               value={formData.productCategory}
               onChange={handleChange}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -291,15 +291,15 @@ export default function QuoteRequestForm({
           </div>
 
           <div>
-            <label htmlFor="quote-woodSpecies" className="block text-sm font-medium text-[#111916] mb-1.5">
-              Wood Species <span className="text-[#991b1b]">*</span>
+            <label htmlFor="quote-woodSpecies" className="block text-sm font-medium text-ink mb-1.5">
+              Wood Species <span className="text-danger">*</span>
             </label>
             <select
               id="quote-woodSpecies"
               name="woodSpecies"
               value={formData.woodSpecies}
               onChange={handleChange}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             >
               {SPECIES.map((sp) => (
                 <option key={sp.slug} value={sp.name}>
@@ -310,8 +310,8 @@ export default function QuoteRequestForm({
           </div>
 
           <div>
-            <label htmlFor="quote-quantity" className="block text-sm font-medium text-[#111916] mb-1.5">
-              Quantity Requirements <span className="text-[#991b1b]">*</span>
+            <label htmlFor="quote-quantity" className="block text-sm font-medium text-ink mb-1.5">
+              Quantity Requirements <span className="text-danger">*</span>
             </label>
             <input
               id="quote-quantity"
@@ -321,12 +321,12 @@ export default function QuoteRequestForm({
               value={formData.quantity}
               onChange={handleChange}
               placeholder="e.g. 2 × 40ft HC containers (approx. 96 m³)"
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             />
           </div>
 
           <div>
-            <label htmlFor="quote-incoterms" className="block text-sm font-medium text-[#111916] mb-1.5">
+            <label htmlFor="quote-incoterms" className="block text-sm font-medium text-ink mb-1.5">
               Preferred Incoterms
             </label>
             <select
@@ -334,7 +334,7 @@ export default function QuoteRequestForm({
               name="incoterms"
               value={formData.incoterms}
               onChange={handleChange}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             >
               {INCOTERMS.map((term) => (
                 <option key={term} value={term}>
@@ -345,7 +345,7 @@ export default function QuoteRequestForm({
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="quote-message" className="block text-sm font-medium text-[#111916] mb-1.5">
+            <label htmlFor="quote-message" className="block text-sm font-medium text-ink mb-1.5">
               Dimensions, Grade &amp; Delivery Notes
             </label>
             <textarea
@@ -355,20 +355,20 @@ export default function QuoteRequestForm({
               value={formData.message}
               onChange={handleChange}
               placeholder="Specify required cross-sections, lengths, moisture target (e.g. KD 12%), FSC/PEFC documentation, or target vessel window..."
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#111916]/20 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 text-sm bg-white border border-ink/20 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent"
             />
           </div>
         </div>
       </div>
 
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-xs text-[#5d6b64]">
+        <p className="text-xs text-muted">
           Direct export email notification will be dispatched to our Vancouver Trade Desk.
         </p>
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#1b4d3e] rounded-md hover:bg-[#13382c] disabled:opacity-60 transition-colors min-h-[44px] whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-forest rounded-sm hover:bg-forest-deep disabled:opacity-60 transition-colors min-h-[44px] whitespace-nowrap shrink-0 cursor-pointer"
         >
           {status === 'submitting' ? (
             <>

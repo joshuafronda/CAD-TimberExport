@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
+import PageHeader from '@/components/PageHeader';
 
 export const metadata: Metadata = {
   title: 'Contact Us – Vancouver Export Desk & Mill Operations',
@@ -12,84 +13,74 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div>
-      <section className="bg-white border-b border-[#111916]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-          <p className="text-xs font-medium text-[#1b4d3e] mb-3">
-            Canadian Export Trade Desk
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#111916] tracking-tight text-balance max-w-3xl">
-            Contact Tidemark Timber
-          </h1>
-          <p className="mt-4 text-base text-[#4a5651] leading-relaxed max-w-2xl">
-            Reach our Vancouver export traders for vessel schedules, EUDR/FSC documentation, or
-            general inquiries. Looking for container pricing? Use our dedicated{' '}
-            <Link href="/quote" className="font-medium text-[#1b4d3e] underline underline-offset-4">
-              Request a Quote
-            </Link>{' '}
-            form.
-          </p>
-        </div>
-      </section>
+      <PageHeader title="Contact Tidemark Timber">
+        Reach our Vancouver export traders for vessel schedules, EUDR/FSC documentation, or
+        general inquiries. Looking for container pricing? Use our dedicated{' '}
+        <Link href="/quote" className="font-medium text-white underline underline-offset-4">
+        Request a Quote
+        </Link>{' '}
+        form.
+      </PageHeader>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-white border border-[#111916]/10 rounded-xl p-6 sm:p-8 space-y-6">
+            <div className="bg-white border border-ink/10 rounded-sm p-6 sm:p-8 space-y-6">
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#111916]">
+                <h2 className="font-display text-xl font-semibold text-ink">
                   Vancouver Head Office &amp; Export Desk
                 </h2>
-                <address className="not-italic mt-3 text-sm text-[#4a5651] space-y-1.5 leading-relaxed">
+                <address className="not-italic mt-3 text-sm text-body space-y-1.5 leading-relaxed">
                   <p>Suite 1420, 401 West Georgia Street</p>
                   <p>Vancouver, BC V6B 5A1, Canada</p>
                 </address>
               </div>
 
-              <div className="pt-5 border-t border-[#111916]/10 space-y-3 text-sm">
+              <div className="pt-5 border-t border-ink/10 space-y-3 text-sm">
                 <div>
-                  <span className="block text-xs text-[#5d6b64]">Export Sales &amp; Quotations</span>
+                  <span className="block text-xs text-muted">Export Sales &amp; Quotations</span>
                   <a
                     href="mailto:exports@tidemarktimber.ca"
-                    className="font-medium text-[#1b4d3e] hover:underline"
+                    className="font-medium text-forest hover:underline"
                   >
                     exports@tidemarktimber.ca
                   </a>
                 </div>
                 <div>
-                  <span className="block text-xs text-[#5d6b64]">Telephone (Pacific Time)</span>
-                  <span className="font-mono font-medium text-[#111916] tabular-nums">
+                  <span className="block text-xs text-muted">Telephone (Pacific Time)</span>
+                  <span className="font-mono font-medium text-ink tabular-nums">
                     +1 (604) 555-0194
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[#5d6b64]">Trading Desk Hours</span>
-                  <span className="text-[#111916]">Monday – Friday · 07:30 – 17:00 PST/PDT</span>
+                  <span className="block text-xs text-muted">Trading Desk Hours</span>
+                  <span className="text-ink">Monday – Friday · 07:30 – 17:00 PST/PDT</span>
                 </div>
               </div>
 
-              <div className="pt-5 border-t border-[#111916]/10">
-                <h3 className="text-sm font-semibold text-[#111916]">
+              <div className="pt-5 border-t border-ink/10">
+                <h3 className="text-sm font-semibold text-ink">
                   Fraser River Reload &amp; Consolidation Yard
                 </h3>
-                <p className="mt-1.5 text-sm text-[#4a5651] leading-relaxed">
+                <p className="mt-1.5 text-sm text-body leading-relaxed">
                   11840 Timberland Road, Surrey, BC V3V 3T8 — Direct rail siding and 40ft container
                   stuffing yard serving Deltaport and Centerm marine terminals.
                 </p>
               </div>
             </div>
 
-            <div className="bg-[#eef1ef] border border-[#111916]/10 rounded-xl p-6">
-              <h3 className="font-display text-lg font-semibold text-[#111916]">
+            <div className="bg-mist border border-ink/10 rounded-sm p-6">
+              <h3 className="font-display text-lg font-semibold text-ink">
                 Need Formal Container Pricing?
               </h3>
-              <p className="mt-1.5 text-sm text-[#4a5651] leading-relaxed">
+              <p className="mt-1.5 text-sm text-body leading-relaxed">
                 Submit species, dimensions, and destination port specifications to receive an FOB or
                 CIF pro-forma quotation.
               </p>
               <Link
                 href="/quote"
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#1b4d3e] hover:text-[#13382c]"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:text-forest-deep"
               >
                 <span>Go to Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />

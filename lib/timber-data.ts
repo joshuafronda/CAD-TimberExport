@@ -88,25 +88,21 @@ export const EXPORT_METRICS = [
 
 export const WHY_CHOOSE_US = [
   {
-    index: '01.',
     title: 'Precision Kiln-Drying & Moisture Calibration',
     description:
       'Every export parcel undergoes automated steam-kiln conditioning calibrated to 12%–15% moisture content (or custom 8%–10% joinery targets), preventing transit checking, warp, and fungal staining during long ocean crossings.',
   },
   {
-    index: '02.',
     title: 'Port of Vancouver Direct Consolidation',
     description:
       'Strategically staged within 28 km of Deltaport and Centerm container terminals, enabling rapid 40ft High Cube stuffing, weight-optimized stowage, and reliable weekly vessel departures.',
   },
   {
-    index: '03.',
     title: 'NLGA & Export-Standard Grading Rigor',
     description:
       'Licensed Canadian lumber graders inspect each run to NLGA, WCLIB, and Japanese JAS structural standards, issuing mill certificates and tally sheets ahead of customs clearance.',
   },
   {
-    index: '04.',
     title: 'Full Export Documentation Desk',
     description:
       'Our Vancouver trade desk prepares Phytosanitary Certificates, Certificates of Origin, Fumigation/HT logs, Commercial Invoices, and Letter of Credit compliance sets in-house.',
@@ -123,7 +119,7 @@ export const PRODUCTS: TimberProduct[] = [
       'Precision-planed S4S structural framing dimension lumber graded to NLGA No. 2 & Better and JAS standards for multi-story construction.',
     description:
       'Milled from cold-climate British Columbia Spruce-Pine-Fir and Coastal Douglas Fir, our structural dimension lumber delivers tight annual growth rings and high strength-to-weight ratios. Supplied plastic-wrapped in weather-resistant export packs ready for immediate job-site framing or truss fabrication.',
-    imageKey: 'productStructuralLumber',
+    imageKey: 'sawmillFloor',
     hsCode: '4407.11.00',
     minOrderVolume: '1 × 40ft HC Container (~48 m³)',
     specifications: [
@@ -167,7 +163,7 @@ export const PRODUCTS: TimberProduct[] = [
       'Large-section structural timbers, free-of-heart-center (FOHC) posts, and glulam lamstock for architectural span engineering.',
     description:
       'Cut to custom export cross-sections for European timber-frame builders, Japanese traditional post-and-beam (Zairai) construction, and commercial mass-timber laminators. Each timber is end-sealed with wax emulsion to eliminate end checking during ocean transit.',
-    imageKey: 'heroTimberExport',
+    imageKey: 'productStructuralLumber',
     hsCode: '4407.12.00',
     minOrderVolume: '1 × 40ft HC Container (~45 m³)',
     specifications: [
@@ -189,7 +185,7 @@ export const PRODUCTS: TimberProduct[] = [
       'NHLA FAS and No. 1 Common Sugar Maple and Yellow Birch boards kiln-dried to 7%–9% for cabinetry, flooring, and fine furniture.',
     description:
       'Sourced from certified Eastern Canadian hardwood stands and steamed or air-dried prior to precision dehumidification kiln cycles. Exported rough-sawn or hit-or-miss planed in tallies sorted by width and uniform colour consistency.',
-    imageKey: 'aboutSawmillOperations',
+    imageKey: 'kilnLine',
     hsCode: '4407.99.00',
     minOrderVolume: '32 m³ (1 × 40ft Container)',
     specifications: [
@@ -211,7 +207,7 @@ export const PRODUCTS: TimberProduct[] = [
       'Heat-treated utility and economy-grade softwood boards cut to metric export pallet, cable reel, and heavy machinery crating specs.',
     description:
       'Reliable high-volume supply for global logistics hubs, automotive export crating, and pallet manufacturers. All material is heat-treated to ISPM-15 international phytosanitary standards with traceable kiln charts.',
-    imageKey: 'newsPortLogistics',
+    imageKey: 'portCranes',
     hsCode: '4407.11.90',
     minOrderVolume: '2 × 40ft HC Containers (~98 m³)',
     specifications: [
@@ -440,7 +436,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     readTime: '4 min read',
     author: 'Martin Vance',
     authorRole: 'Director of Maritime Logistics',
-    imageKey: 'newsPortLogistics',
+    imageKey: 'portCranes',
     excerpt:
       'Weekly vessel schedules through Deltaport and Centerm show improved 40ft High Cube equipment availability for trans-Pacific timber shipments heading into early 2027.',
     keyTakeaways: [

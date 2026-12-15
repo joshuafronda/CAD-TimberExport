@@ -47,11 +47,11 @@ export default function ProductsCatalog({ initialCategory = '' }: ProductsCatalo
   return (
     <div className="space-y-10">
       {/* Filter & Search Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#111916]/10">
+      <div className="flex flex-col gap-4 pb-6 border-b border-ink/10">
         <div
           role="tablist"
           aria-label="Filter products by category"
-          className="flex flex-wrap items-center gap-1.5 p-1 bg-[#eef1ef] rounded-lg"
+          className="flex flex-wrap items-center gap-1.5 self-start bg-mist rounded-sm"
         >
           {CATEGORIES.map((category) => {
             const active = selectedCategory === category;
@@ -62,10 +62,10 @@ export default function ProductsCatalog({ initialCategory = '' }: ProductsCatalo
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-2.5 text-sm font-medium rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-white text-[#111916] shadow-sm'
-                    : 'text-[#4a5651] hover:text-[#111916]'
+                    ? 'bg-forest text-white'
+                    : 'text-body hover:text-ink'
                 }`}
               >
                 {category}
@@ -74,26 +74,26 @@ export default function ProductsCatalog({ initialCategory = '' }: ProductsCatalo
           })}
         </div>
 
-        <div className="relative w-full lg:w-72 shrink-0">
-          <Search className="w-4 h-4 text-[#5d6b64] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="relative w-full sm:w-80">
+          <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search grades, HS code..."
             aria-label="Search timber products"
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#111916]/15 rounded-md text-[#111916] placeholder:text-[#7e8a84] focus:outline-none focus:ring-2 focus:ring-[#1b4d3e]"
+            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-ink/15 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
       </div>
 
       {/* Product List */}
       {filteredProducts.length === 0 ? (
-        <div className="bg-white border border-[#111916]/10 rounded-xl p-12 text-center">
-          <p className="text-base font-medium text-[#111916]">
+        <div className="bg-white border border-ink/10 rounded-sm p-12 text-center">
+          <p className="text-base font-medium text-ink">
             No timber categories match &ldquo;{query}&rdquo;.
           </p>
-          <p className="mt-1 text-sm text-[#5d6b64]">
+          <p className="mt-1 text-sm text-muted">
             Try clearing your search term or selecting All Categories.
           </p>
           <button
@@ -102,13 +102,13 @@ export default function ProductsCatalog({ initialCategory = '' }: ProductsCatalo
               setSelectedCategory('All Categories');
               setQuery('');
             }}
-            className="mt-4 px-4 py-2 text-sm font-medium text-[#1b4d3e] bg-[#e8f2ed] rounded-md hover:bg-[#dcebe3] transition-colors cursor-pointer"
+            className="mt-4 px-4 py-2 text-sm font-medium text-forest bg-mist rounded-sm hover:bg-line transition-colors cursor-pointer"
           >
             Reset Filters
           </button>
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-14 lg:space-y-20">
           {filteredProducts.map((product) => {
             const relatedSpecies = SPECIES.filter((sp) =>
               product.relatedSpeciesSlugs.includes(sp.slug)
@@ -116,9 +116,9 @@ export default function ProductsCatalog({ initialCategory = '' }: ProductsCatalo
             return (
               <article
                 key={product.id}
-                className="bg-white border border-[#111916]/10 rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-stretch"
               >
-                <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[340px] bg-[#eef1ef]">
+                <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[340px] rounded-sm overflow-hidden bg-mist">
                   <SafeImage
                     src={MEDIA[product.imageKey]}
                     alt={product.name}
@@ -129,37 +129,37 @@ export default function ProductsCatalog({ initialCategory = '' }: ProductsCatalo
                   />
                 </div>
 
-                <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                <div className="lg:col-span-7 flex flex-col justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5d6b64]">
-                      <span className="font-medium text-[#1b4d3e]">{product.category}</span>
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted">
+                      <span className="font-medium text-forest">{product.category}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums">HS {product.hsCode}</span>
                       <span aria-hidden="true">·</span>
                       <span>MOQ {product.minOrderVolume}</span>
                     </div>
 
-                    <h2 className="mt-2 font-display text-2xl font-semibold text-[#111916] tracking-tight">
+                    <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-ink tracking-tight text-balance">
                       {product.name}
                     </h2>
 
-                    <p className="mt-3 text-sm text-[#4a5651] leading-relaxed">
+                    <p className="mt-3 text-sm text-body leading-relaxed">
                       {product.description}
                     </p>
 
                     {/* Specifications Table */}
-                    <div className="mt-6 border-t border-[#111916]/10 pt-4">
-                      <h3 className="text-xs font-semibold text-[#111916] mb-3">
+                    <div className="mt-6 border-t border-ink/10 pt-4">
+                      <h3 className="text-xs font-semibold text-ink mb-3">
                         Export Specifications
                       </h3>
                       <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
                         {product.specifications.map((spec) => (
                           <div
                             key={spec.label}
-                            className="flex flex-col border-b border-[#111916]/6 pb-2"
+                            className="flex flex-col border-b border-ink/6 pb-2"
                           >
-                            <dt className="text-xs text-[#5d6b64]">{spec.label}</dt>
-                            <dd className="font-mono text-xs sm:text-sm text-[#111916] tabular-nums mt-0.5">
+                            <dt className="text-xs text-muted">{spec.label}</dt>
+                            <dd className="font-mono text-xs sm:text-sm text-ink tabular-nums mt-0.5">
                               {spec.value}
                             </dd>
                           </div>
@@ -169,14 +169,14 @@ export default function ProductsCatalog({ initialCategory = '' }: ProductsCatalo
                   </div>
 
                   {/* Related Species & Quote CTA */}
-                  <div className="mt-6 pt-5 border-t border-[#111916]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="text-xs text-[#5d6b64]">
+                  <div className="mt-6 pt-5 border-t border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="text-xs text-muted">
                       <span>Available species: </span>
                       {relatedSpecies.map((sp, idx) => (
                         <React.Fragment key={sp.slug}>
                           <Link
                             href={`/species/${sp.slug}`}
-                            className="font-medium text-[#111916] underline decoration-[#1b4d3e]/40 underline-offset-4 hover:text-[#1b4d3e]"
+                            className="font-medium text-ink underline decoration-forest/40 underline-offset-4 hover:text-forest"
                           >
                             {sp.name}
                           </Link>
@@ -187,7 +187,7 @@ export default function ProductsCatalog({ initialCategory = '' }: ProductsCatalo
 
                     <Link
                       href={`/quote?category=${encodeURIComponent(product.category)}`}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#1b4d3e] rounded-md hover:bg-[#13382c] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-forest rounded-sm hover:bg-forest-deep transition-colors whitespace-nowrap shrink-0"
                     >
                       <span>Inquire on Category</span>
                       <ArrowRight className="w-4 h-4" />

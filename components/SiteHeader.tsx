@@ -18,12 +18,12 @@ export default function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#f7f8f7]/95 backdrop-blur-md border-b border-[#111916]/10">
+    <header className="sticky top-0 z-40 w-full bg-white border-b border-ink/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <Link
           href="/"
-          className="font-display text-xl font-semibold tracking-tight text-[#111916] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1b4d3e]"
+          className="font-display text-xl font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
         >
           Tidemark Timber
         </Link>
@@ -31,7 +31,7 @@ export default function SiteHeader() {
         {/* Zone 2: 5 concise single-line text nav links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#3b4742]"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-body"
         >
           {NAV_LINKS.map((link) => {
             const isActive =
@@ -40,17 +40,17 @@ export default function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1b4d3e] ${
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
                   isActive
-                    ? 'text-[#111916] font-semibold'
-                    : 'hover:text-[#111916]'
+                    ? 'text-ink font-semibold'
+                    : 'hover:text-ink'
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 right-0 -bottom-[21px] h-[2px] bg-[#1b4d3e]"
+                    className="absolute left-0 right-0 -bottom-4 h-[2px] bg-forest"
                   />
                 )}
               </Link>
@@ -62,7 +62,7 @@ export default function SiteHeader() {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/quote"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-[#1b4d3e] rounded-md hover:bg-[#13382c] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b4d3e]"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-forest rounded-sm hover:bg-forest-deep transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
           >
             Request Quote
           </Link>
@@ -72,7 +72,7 @@ export default function SiteHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#111916] hover:bg-[#e8ede9] transition-colors focus-visible:outline-2 focus-visible:outline-[#1b4d3e]"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm text-ink hover:bg-mist transition-colors focus-visible:outline-2 focus-visible:outline-forest"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -81,7 +81,7 @@ export default function SiteHeader() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#111916]/10 bg-[#f7f8f7]">
+        <div className="md:hidden border-t border-ink/10 bg-white">
           <nav
             aria-label="Mobile Navigation"
             className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1"
@@ -89,10 +89,10 @@ export default function SiteHeader() {
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className={`px-3 py-3 rounded-md text-base font-medium transition-colors ${
+              className={`px-3 py-3 rounded-sm text-base font-medium transition-colors ${
                 pathname === '/'
-                  ? 'bg-[#e8ede9] text-[#111916]'
-                  : 'text-[#3b4742] hover:bg-[#eef1ef] hover:text-[#111916]'
+                  ? 'bg-mist text-ink'
+                  : 'text-body hover:bg-mist hover:text-ink'
               }`}
             >
               Home
@@ -105,21 +105,21 @@ export default function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`px-3 py-3 rounded-md text-base font-medium transition-colors ${
+                  className={`px-3 py-3 rounded-sm text-base font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#e8ede9] text-[#111916]'
-                      : 'text-[#3b4742] hover:bg-[#eef1ef] hover:text-[#111916]'
+                      ? 'bg-mist text-ink'
+                      : 'text-body hover:bg-mist hover:text-ink'
                   }`}
                 >
                   {link.label}
                 </Link>
               );
             })}
-            <div className="pt-3 mt-2 border-t border-[#111916]/10">
+            <div className="pt-3 mt-2 border-t border-ink/10">
               <Link
                 href="/quote"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center w-full px-4 py-3 text-base font-medium text-white bg-[#1b4d3e] rounded-md hover:bg-[#13382c] transition-colors"
+                className="flex items-center justify-center w-full px-4 py-3 text-base font-medium text-white bg-forest rounded-sm hover:bg-forest-deep transition-colors"
               >
                 Request Quote
               </Link>

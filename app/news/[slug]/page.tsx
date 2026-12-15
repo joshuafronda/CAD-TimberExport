@@ -121,8 +121,7 @@ export default async function NewsArticlePage({
             <h2 className="text-sm font-semibold text-ink mb-3">Key Export Takeaways</h2>
             <ul className="list-disc pl-5 space-y-2 text-base text-body">
               {article.keyTakeaways.map((point) => (
-                <li key={point} className="leading-relaxed">{point}
-                </li>
+                <li key={point} className="leading-relaxed">{point}</li>
               ))}
             </ul>
           </div>

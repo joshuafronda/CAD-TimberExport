@@ -110,7 +110,7 @@ export default function QuoteRequestForm({
               and mill availability.
             </p>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-white rounded-sm border border-ink/8 text-sm">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-mist rounded-sm text-sm">
               <div>
                 <span className="block text-xs text-muted">Reference Number</span>
                 <span className="font-mono font-semibold text-ink tabular-nums">

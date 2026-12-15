@@ -19,14 +19,21 @@ export default function SpeciesBoards() {
             style={{ backgroundColor: species.swatchHex }}
           >
             <WoodGrain offset={index} />
-            <span className="relative order-2 lg:order-none text-sm font-medium tabular-nums whitespace-nowrap">
+            <span className="relative order-2 lg:order-none px-1.5 -mx-1.5 text-sm font-medium tabular-nums whitespace-nowrap"
+              style={{ backgroundColor: species.swatchHex }}
+            >
               {species.metrics.kilnDensity}
             </span>
             <span className="relative lg:min-h-28">
               <span className="block font-display text-xl lg:text-2xl font-semibold leading-tight">
                 {species.name}
               </span>
-              <span className="block mt-1 text-sm">{species.classification}</span>
+              <span
+                className="block w-fit mt-1 px-1.5 -mx-1.5 text-sm"
+                style={{ backgroundColor: species.swatchHex }}
+              >
+                {species.classification}
+              </span>
             </span>
           </Link>
         </li>

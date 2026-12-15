@@ -12,6 +12,9 @@ import { MEDIA } from '@/lib/media';
 import SafeImage from '@/components/SafeImage';
 import SpeciesBoards from '@/components/SpeciesBoards';
 
+const LEAD_PRODUCT_ID = 'prod-cedar-architectural';
+const OTHER_PRODUCT_IDS = ['prod-structural-spf', 'prod-hardwood-millwork'];
+
 const CONTAINER = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 const HEADING =
   'font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] text-balance';
@@ -87,13 +90,14 @@ function ProductFeature({ product, large = false }: { product: TimberProduct; la
 }
 
 export default function HomePage() {
-  const [structuralLumber, cedarCladding, , hardwoodMillwork] = PRODUCTS;
+  const leadProduct = PRODUCTS.find((product) => product.id === LEAD_PRODUCT_ID);
+  const otherProducts = PRODUCTS.filter((product) => OTHER_PRODUCT_IDS.includes(product.id));
   const latestNews = NEWS_ARTICLES.slice(0, 3);
 
   return (
     <div>
       <section className="bg-forest text-white grid grid-cols-1 lg:grid-cols-2">
-        <div className="flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-14 py-16 sm:py-20 lg:py-28">
+        <div className="flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc(100%-38rem))] lg:pr-14 py-16 sm:py-20 lg:py-28">
           <h1 className="font-display font-semibold tracking-tight leading-[1.02] text-balance text-5xl sm:text-6xl xl:text-7xl">
             Canadian timber, graded and dried for global supply.
           </h1>
@@ -163,9 +167,9 @@ export default function HomePage() {
           linkLabel="See the full catalog"
         />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16">
-          <ProductFeature product={cedarCladding} large />
+          {leadProduct && <ProductFeature product={leadProduct} large />}
           <div className="flex flex-col justify-between gap-14">
-            {[structuralLumber, hardwoodMillwork].map((product) => (
+            {otherProducts.map((product) => (
               <ProductFeature key={product.id} product={product} />
             ))}
           </div>
@@ -216,21 +220,25 @@ export default function HomePage() {
         <SectionHeading title="From the export desk" href="/news" linkLabel="All updates" />
         <ul className="border-b border-ink/15">
           {latestNews.map((article) => (
-            <li key={article.slug} className="border-t border-ink/15">
-              <Link
-                href={`/news/${article.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-10 py-7 lg:py-8"
+            <li
+              key={article.slug}
+              className="group relative border-t border-ink/15 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-10 py-7 lg:py-8"
+            >
+              <time
+                dateTime={article.publishedIso}
+                className="lg:col-span-2 text-sm text-muted lg:pt-1.5"
               >
-                <span className="lg:col-span-2 text-sm text-muted lg:pt-1.5">
-                  <time dateTime={article.publishedIso}>{article.publishedAt}</time>
-                </span>
-                <span className="lg:col-span-6 font-display text-xl sm:text-2xl font-semibold leading-snug group-hover:text-forest group-hover:underline decoration-1 underline-offset-4">
+                {article.publishedAt}
+              </time>
+              <h3 className="lg:col-span-6 font-display text-xl sm:text-2xl font-semibold leading-snug">
+                <Link
+                  href={`/news/${article.slug}`}
+                  className="after:absolute after:inset-0 group-hover:text-forest group-hover:underline decoration-1 underline-offset-4"
+                >
                   {article.title}
-                </span>
-                <span className="lg:col-span-4 text-base text-body leading-relaxed">
-                  {article.excerpt}
-                </span>
-              </Link>
+                </Link>
+              </h3>
+              <p className="lg:col-span-4 text-base text-body leading-relaxed">{article.excerpt}</p>
             </li>
           ))}
         </ul>

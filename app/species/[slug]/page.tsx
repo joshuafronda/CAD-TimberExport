@@ -206,8 +206,7 @@ export default async function SpeciesDetailPage({
                 </h3>
                 <ul className="list-disc pl-5 space-y-2 text-sm text-body">
                   {species.applications.map((app) => (
-                    <li key={app} className="leading-relaxed">{app}
-                    </li>
+                    <li key={app} className="leading-relaxed">{app}</li>
                   ))}
                 </ul>
               </div>

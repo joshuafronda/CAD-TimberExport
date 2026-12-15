@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable}>
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col lg:pl-16"
+        className="min-h-screen flex flex-col"
       >
         <script
           type="application/ld+json"

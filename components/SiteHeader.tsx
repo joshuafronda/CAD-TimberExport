@@ -31,7 +31,7 @@ export default function SiteHeader() {
         {/* Zone 2: 5 concise single-line text nav links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#3b4742]"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#3b4742]"
         >
           {NAV_LINKS.map((link) => {
             const isActive =

@@ -101,14 +101,9 @@ export default function SiteFooter() {
             <p>© {new Date().getFullYear()} Tidemark Timber Export Ltd. Registered in British Columbia, Canada.</p>
             <p>Demo site. Company details, figures and contact information are samples.</p>
           </div>
-          <div className="flex items-center gap-6">
-            <Link href="/sitemap.xml" className="hover:text-pure-white">
-              Sitemap
-            </Link>
-            <Link href="/contact" className="hover:text-pure-white">
-              Trade Terms
-            </Link>
-          </div>
+          <Link href="/contact" className="hover:text-pure-white">
+            Trade Terms
+          </Link>
         </div>
       </div>
     </footer>

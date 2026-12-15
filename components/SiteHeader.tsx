@@ -42,6 +42,8 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const closeMenu = () => setMobileOpen(false);
+
   return (
     <>
       <nav
@@ -77,6 +79,7 @@ export default function SiteHeader() {
 
       <Link
         href="/quote"
+        onClick={closeMenu}
         className="flex items-center justify-center gap-3 min-h-12 px-3 bg-ink-black text-pure-white focus-visible:-outline-offset-4 focus-visible:outline-pure-white"
       >
         <span className="text-sm">Request an export quote</span>
@@ -88,7 +91,7 @@ export default function SiteHeader() {
 
       <header className="page-container">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className={pathname === '/' ? 'lg:invisible' : ''}>
+          <Link href="/" onClick={closeMenu} className={pathname === '/' ? 'lg:invisible' : ''}>
             <Wordmark />
           </Link>
           <button
@@ -110,7 +113,7 @@ export default function SiteHeader() {
                 <Link
                   key={href}
                   href={href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={closeMenu}
                   aria-current={active ? 'page' : undefined}
                   className={`flex items-center gap-3 min-h-12 px-4 rounded-pills ${
                     active ? 'bg-canvas-mist' : ''

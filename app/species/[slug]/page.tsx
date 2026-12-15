@@ -93,7 +93,7 @@ export default async function SpeciesDetailPage({
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href={`/quote?species=${encodeURIComponent(species.slug)}`}
-                  className="pill"
+                  className="pill max-w-full whitespace-normal text-center"
                 >
                   <span>Request Quote for {species.name}</span>
                   <ArrowRight className="w-4 h-4" />

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ProductsCatalog from '@/components/ProductsCatalog';
 import PageHeader from '@/components/PageHeader';
+import { firstParam } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Export Timber Products – Structural Lumber, Clears & Millwork',
@@ -11,11 +12,11 @@ export const metadata: Metadata = {
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; q?: string }>;
+  searchParams: Promise<{ category?: string | string[]; q?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const initialCategory = params.category || '';
-  const initialQuery = params.q || '';
+  const initialCategory = firstParam(params.category);
+  const initialQuery = firstParam(params.q);
 
   return (
     <div>

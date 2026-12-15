@@ -120,7 +120,7 @@
   width: 100%;
   min-height: 48px;
   padding: 10px 20px;
-  border: 1px solid rgb(0 0 0 / 0.1);
+  border: 1px solid color-mix(in srgb, var(--color-ink-black) 10%, transparent);
   border-radius: 9999px;
   background-color: var(--color-pure-white);
   color: var(--color-ink-black);

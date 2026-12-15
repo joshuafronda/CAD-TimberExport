@@ -14,7 +14,7 @@ export default function SpeciesRail() {
 
   const scrollRail = (direction: 1 | -1) => {
     const rail = railRef.current;
-    rail?.scrollBy({ left: direction * rail.clientWidth * 0.8, behavior: 'smooth' });
+    rail?.scrollBy({ left: direction * rail.clientWidth * 0.8 });
   };
 
   return (
@@ -29,7 +29,7 @@ export default function SpeciesRail() {
       </button>
       <ul
         ref={railRef}
-        className="flex gap-3 overflow-x-auto p-1.5 pb-4 -m-1.5 [scrollbar-width:none]"
+        className="flex gap-3 overflow-x-auto scroll-smooth motion-reduce:scroll-auto p-1.5 pb-4 -m-1.5 [scrollbar-width:none]"
       >
         {SPECIES.map((species) => (
           <li key={species.slug} className="shrink-0 w-52 sm:w-64">

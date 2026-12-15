@@ -35,8 +35,9 @@ export default function SafeImage({
         className={`flex flex-col items-center justify-center bg-canvas-mist text-slate-ink p-6 text-center ${
           fill ? 'absolute inset-0 w-full h-full' : 'w-full h-full min-h-[220px]'
         }`}
-        role="img"
-        aria-label={alt}
+        role={alt ? 'img' : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={alt ? undefined : true}
       >
         <Trees className="w-8 h-8 mb-2 opacity-75" strokeWidth={1.5} />
         <span className="text-xs font-medium">

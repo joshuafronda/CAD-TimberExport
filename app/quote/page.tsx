@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import QuoteRequestForm from '@/components/QuoteRequestForm';
 import PageHeader from '@/components/PageHeader';
+import { firstParam } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Request an Export Quote – FOB Vancouver & CIF Pricing',
@@ -11,11 +12,11 @@ export const metadata: Metadata = {
 export default async function QuotePage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; species?: string }>;
+  searchParams: Promise<{ category?: string | string[]; species?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const initialCategory = params.category || '';
-  const initialSpecies = params.species || '';
+  const initialCategory = firstParam(params.category);
+  const initialSpecies = firstParam(params.species);
 
   return (
     <div>

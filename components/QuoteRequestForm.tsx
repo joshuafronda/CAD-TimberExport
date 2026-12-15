@@ -112,17 +112,17 @@ export default function QuoteRequestForm({
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-canvas-mist rounded-pills text-sm">
               <div>
-                <span className="block text-xs text-muted-gray">Reference Number</span>
+                <span className="block text-xs text-slate-ink">Reference Number</span>
                 <span className="font-semibold text-ink-black tabular-nums">
                   {confirmation.referenceId}
                 </span>
               </div>
               <div>
-                <span className="block text-xs text-muted-gray">Selected Species</span>
+                <span className="block text-xs text-slate-ink">Selected Species</span>
                 <span className="font-medium text-ink-black">{formData.woodSpecies}</span>
               </div>
               <div>
-                <span className="block text-xs text-muted-gray">Requested Volume</span>
+                <span className="block text-xs text-slate-ink">Requested Volume</span>
                 <span className="font-medium text-ink-black">{formData.quantity}</span>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function QuoteRequestForm({
                 setConfirmation(null);
                 setFormData((prev) => ({ ...prev, quantity: '', message: '' }));
               }}
-              className="pill mt-6"
+              className="pill mt-6 max-w-full whitespace-normal"
             >
               Submit Another Quote Inquiry
             </button>

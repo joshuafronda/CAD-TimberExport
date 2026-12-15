@@ -17,13 +17,14 @@ import Wordmark from '@/components/Wordmark';
 
 const FEATURED_PRODUCT_ID = 'prod-structural-spf';
 
-// Staggers the hero cards so they float instead of lining up. Repeats if products are added.
+// Staggers the hero cards so they float instead of lining up. The outer two hide on
+// phones, where they would be cut off; the category pills below link to the same places.
 const HERO_OFFSETS = [
-  'translate-y-10',
+  'translate-y-10 hidden md:block',
   'translate-y-2 z-10',
   'translate-y-12 z-20',
   'translate-y-0 z-10',
-  'translate-y-9',
+  'translate-y-9 hidden md:block',
 ];
 
 function categoryHref(product: TimberProduct) {
@@ -41,7 +42,7 @@ export default function HomePage() {
           {PRODUCTS.map((product, index) => (
             <li
               key={product.id}
-              className={`relative shrink-0 w-32 sm:w-44 lg:w-52 -mx-1.5 ${
+              className={`relative shrink-0 w-32 sm:w-44 md:w-36 lg:w-48 xl:w-52 -mx-1.5 ${
                 HERO_OFFSETS[index % HERO_OFFSETS.length]
               }`}
             >
@@ -86,12 +87,12 @@ export default function HomePage() {
             {PRODUCTS.map((product) => (
               <li key={product.id}>
                 <Link href={categoryHref(product)} className="pill">
-                  <span className="relative size-7 -ml-3 overflow-hidden rounded-full">
+                  <span className="relative size-4 overflow-hidden rounded-full">
                     <SafeImage
                       src={MEDIA[product.imageKey]}
                       alt=""
                       fill
-                      sizes="28px"
+                      sizes="16px"
                       className="object-cover"
                     />
                   </span>
@@ -104,7 +105,7 @@ export default function HomePage() {
       </section>
 
       <section className="page-container">
-        <SectionHeader title="Products" href="/products" />
+        <SectionHeader title="Milled for structure, cladding and joinery" href="/products" />
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-3">
           {featuredProduct && (
             <Link
@@ -116,7 +117,7 @@ export default function HomePage() {
                 alt=""
                 fill
                 sizes="(max-width: 1024px) 100vw, 700px"
-                className="object-cover opacity-60"
+                className="object-cover opacity-45"
                 fallbackLabel={featuredProduct.category}
               />
               <span className="relative block max-w-md p-6 sm:p-8">
@@ -132,7 +133,7 @@ export default function HomePage() {
               <li key={product.id}>
                 <Link
                   href={categoryHref(product)}
-                  className="relative block h-full min-h-56 focus-visible:-outline-offset-4"
+                  className="group relative block h-full min-h-56"
                 >
                   <SafeImage
                     src={MEDIA[product.imageKey]}
@@ -142,7 +143,7 @@ export default function HomePage() {
                     className="object-cover"
                     fallbackLabel={product.category}
                   />
-                  <span className="absolute left-2 right-2 bottom-2 w-fit p-3 rounded-labels bg-pure-white/90 text-sm font-semibold">
+                  <span className="absolute left-2 right-2 bottom-2 w-fit p-3 rounded-labels bg-pure-white/90 text-sm font-semibold outline-ink-black -outline-offset-4 group-focus-visible:outline-2">
                     {product.category}
                   </span>
                 </Link>
@@ -153,12 +154,17 @@ export default function HomePage() {
       </section>
 
       <section className="page-container">
-        <SectionHeader title="Wood species" href="/species" />
+        <SectionHeader title="Six Canadian species, ready for export" href="/species" />
         <SpeciesRail />
       </section>
 
       <section className="page-container">
         <SectionHeader title="From the mill to the port" href="/about" />
+        <p className="-mt-4 mb-6 max-w-2xl text-slate-ink">
+          Importers rely on predictable grade yield, calibrated kiln moisture and clean customs
+          paperwork. We control each stage, from BC forest tenure to container stuffing in
+          Vancouver.
+        </p>
         <div className="relative h-56 sm:h-80 lg:h-[21rem] overflow-hidden rounded-cards bg-canvas-mist">
           <SafeImage
             src={MEDIA.terminalPanorama}
@@ -189,11 +195,27 @@ export default function HomePage() {
       </section>
 
       <section className="page-container">
-        <SectionHeader title="News" href="/news" />
+        <SectionHeader title="From the export desk" href="/news" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {NEWS_ARTICLES.slice(0, 4).map((article) => (
             <NewsCard key={article.slug} article={article} headingLevel="h3" />
           ))}
+        </div>
+      </section>
+
+      <section className="page-container">
+        <div className="card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <h2 className="text-heading font-semibold">
+              Tell us the species, size and port. We&apos;ll price it.
+            </h2>
+            <p className="mt-2 text-slate-ink">
+              Our export desk returns formal FOB Vancouver or CIF pricing within one business day.
+            </p>
+          </div>
+          <Link href="/quote" className="pill self-start sm:self-auto">
+            Request a quote
+          </Link>
         </div>
       </section>
     </div>

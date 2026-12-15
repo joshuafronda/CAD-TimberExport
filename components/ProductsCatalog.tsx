@@ -7,6 +7,7 @@ import { MEDIA } from '@/lib/media';
 import FilterPills from './FilterPills';
 import SafeImage from './SafeImage';
 import SearchPill from './SearchPill';
+import SpeciesImage from './SpeciesImage';
 
 interface ProductsCatalogProps {
   initialCategory?: string;
@@ -117,23 +118,33 @@ export default function ProductsCatalog({
                     </div>
                   ))}
                 </dl>
-                <div className="mt-auto pt-6 flex flex-wrap gap-2">
+                <div className="mt-6">
+                  <p className="text-xs text-muted-gray">Available species</p>
+                  <div aria-hidden="true" className="mt-2 flex gap-0.5">
+                    {speciesFor(product).map((sp) => (
+                      <SpeciesImage key={sp.slug} species={sp} sizes="48px" thumbnail />
+                    ))}
+                  </div>
+                  <ul className="mt-1 flex flex-wrap gap-x-4 text-sm">
+                    {speciesFor(product).map((sp) => (
+                      <li key={sp.slug}>
+                        <Link
+                          href={`/species/${sp.slug}`}
+                          className="inline-block py-1.5 underline underline-offset-4"
+                        >
+                          {sp.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-auto pt-6">
                   <Link
                     href={`/quote?category=${encodeURIComponent(product.category)}`}
                     className="pill"
                   >
                     Get a quote
                   </Link>
-                  {speciesFor(product).map((sp) => (
-                    <Link key={sp.slug} href={`/species/${sp.slug}`} className="pill">
-                      <span
-                        aria-hidden="true"
-                        className="size-4 rounded-full"
-                        style={{ backgroundColor: sp.swatchHex }}
-                      />
-                      {sp.name}
-                    </Link>
-                  ))}
                 </div>
               </div>
             </article>

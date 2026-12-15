@@ -3,10 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SPECIES, PRODUCTS } from '@/lib/timber-data';
-import { MEDIA } from '@/lib/media';
-import { textOnSwatch } from '@/lib/utils';
-import WoodGrain from '@/components/WoodGrain';
-import SafeImage from '@/components/SafeImage';
+import SpeciesImage from '@/components/SpeciesImage';
 
 export async function generateStaticParams() {
   return SPECIES.map((sp) => ({ slug: sp.slug }));
@@ -64,11 +61,11 @@ export default async function SpeciesDetailPage({
       />
 
       {/* Breadcrumb & Hero */}
-      <section className="bg-white border-b border-ink/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section>
+        <div className="page-container pt-6 pb-12 lg:pt-10 lg:pb-16">
           <Link
             href="/species"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-body hover:text-ink mb-6"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-ink hover:underline mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Species Directory</span>
@@ -76,27 +73,27 @@ export default async function SpeciesDetailPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                <span className="font-medium text-forest">{species.classification}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-ink">
+                <span className="font-medium text-ink-black">{species.classification}</span>
                 <span aria-hidden="true">·</span>
                 <span>{species.originRegion}</span>
               </div>
 
-              <h1 className="mt-2 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-ink tracking-tight">
+              <h1 className="mt-2 text-heading font-semibold text-ink-black">
                 {species.name}
               </h1>
-              <p className="mt-1 font-display text-xl italic text-body">
+              <p className="mt-1 text-heading italic text-slate-ink">
                 {species.scientificName}
               </p>
 
-              <p className="mt-5 text-base text-body leading-relaxed max-w-2xl">
+              <p className="mt-5 text-base text-slate-ink max-w-2xl">
                 {species.description}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href={`/quote?species=${encodeURIComponent(species.slug)}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-forest rounded-sm hover:bg-forest-deep transition-colors"
+                  className="pill"
                 >
                   <span>Request Quote for {species.name}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -104,77 +101,56 @@ export default async function SpeciesDetailPage({
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[320px] rounded-sm overflow-hidden bg-mist">
-              {species.imageKey ? (
-                <SafeImage
-                  src={MEDIA[species.imageKey]}
-                  alt={`${species.name} (${species.scientificName})`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                  fallbackLabel={species.name}
-                />
-              ) : (
-                <div
-                  className={`relative h-full min-h-[320px] p-8 flex items-end ${textOnSwatch(species.swatchHex)}`}
-                  style={{ backgroundColor: species.swatchHex }}
-                >
-                  <WoodGrain />
-                  <p
-                    className="relative px-3 py-2 -ml-3 -mb-2 text-base font-medium"
-                    style={{ backgroundColor: species.swatchHex }}
-                  >
-                    {species.grainNote}
-                  </p>
-                </div>
-              )}
+            <div className="lg:col-span-5 card p-2">
+              <SpeciesImage species={species} sizes="(max-width: 1024px) 100vw, 460px" />
+              <p className="px-2 pt-3 pb-2 text-sm text-muted-gray">{species.grainNote}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Mechanical Metrics & Characteristics */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-6">
-            <h2 className="font-display text-2xl font-semibold text-ink mb-5">
+      <section className="page-container pb-16 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <div className="lg:col-span-6 card p-6 sm:p-8">
+            <h2 className="text-heading font-semibold text-ink-black mb-3">
               Technical &amp; Mechanical Properties
             </h2>
-            <div className="bg-white border border-ink/10 rounded-sm overflow-hidden">
-              <dl className="divide-y divide-ink/10 text-sm">
-                <div className="px-6 py-4 flex items-center justify-between gap-4">
-                  <dt className="text-muted">Janka Side Hardness</dt>
-                  <dd className="font-mono font-medium text-ink tabular-nums">
+            <div>
+              <dl className="divide-y divide-faint-border text-sm">
+                <div className="py-4 flex items-center justify-between gap-4">
+                  <dt className="text-muted-gray">Janka Side Hardness</dt>
+                  <dd className="font-medium text-ink-black tabular-nums">
                     {species.metrics.jankaHardness}
                   </dd>
                 </div>
-                <div className="px-6 py-4 flex items-center justify-between gap-4">
-                  <dt className="text-muted">Kiln-Dried Density (12% MC)</dt>
-                  <dd className="font-mono font-medium text-ink tabular-nums">
+                <div className="py-4 flex items-center justify-between gap-4">
+                  <dt className="text-muted-gray">Kiln-Dried Density (12% MC)</dt>
+                  <dd className="font-medium text-ink-black tabular-nums">
                     {species.metrics.kilnDensity}
                   </dd>
                 </div>
-                <div className="px-6 py-4 flex items-center justify-between gap-4">
-                  <dt className="text-muted">Basic Specific Gravity</dt>
-                  <dd className="font-mono font-medium text-ink tabular-nums">
+                <div className="py-4 flex items-center justify-between gap-4">
+                  <dt className="text-muted-gray">Basic Specific Gravity</dt>
+                  <dd className="font-medium text-ink-black tabular-nums">
                     {species.metrics.specificGravity}
                   </dd>
                 </div>
-                <div className="px-6 py-4 flex items-center justify-between gap-4">
-                  <dt className="text-muted">Export Moisture Target</dt>
-                  <dd className="font-mono font-medium text-ink tabular-nums">
+                <div className="py-4 flex items-center justify-between gap-4">
+                  <dt className="text-muted-gray">Export Moisture Target</dt>
+                  <dd className="font-medium text-ink-black tabular-nums">
                     {species.metrics.moistureTarget}
                   </dd>
                 </div>
-                <div className="px-6 py-4 flex items-center justify-between gap-4">
-                  <dt className="text-muted">Tangential Shrinkage</dt>
-                  <dd className="font-mono font-medium text-ink tabular-nums">
+                <div className="py-4 flex items-center justify-between gap-4">
+                  <dt className="text-muted-gray">Tangential Shrinkage</dt>
+                  <dd className="font-medium text-ink-black tabular-nums">
                     {species.metrics.tangentialShrinkage}
                   </dd>
                 </div>
-                <div className="px-6 py-4 flex items-center justify-between gap-4">
-                  <dt className="text-muted">Natural Durability Rating</dt>
-                  <dd className="font-medium text-ink text-right">
+                <div className="py-4 flex items-center justify-between gap-4">
+                  <dt className="text-muted-gray">Natural Durability Rating</dt>
+                  <dd className="font-medium text-ink-black text-right">
                     {species.metrics.durabilityClass}
                   </dd>
                 </div>
@@ -182,45 +158,45 @@ export default async function SpeciesDetailPage({
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-8">
+          <div className="lg:col-span-6 card p-6 sm:p-8 space-y-6">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-ink mb-3">
+              <h2 className="text-heading font-semibold text-ink-black mb-3">
                 Wood Characteristics
               </h2>
-              <div className="space-y-4 text-sm sm:text-base text-body leading-relaxed">
+              <div className="space-y-4 text-sm text-slate-ink">
                 <div>
-                  <h3 className="text-sm font-semibold text-ink">Appearance &amp; Grain</h3>
+                  <h3 className="text-sm font-semibold text-ink-black">Appearance &amp; Grain</h3>
                   <p className="mt-1">{species.appearance}</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-ink">Machining &amp; Finishing</h3>
+                  <h3 className="text-sm font-semibold text-ink-black">Machining &amp; Finishing</h3>
                   <p className="mt-1">{species.workability}</p>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-ink/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-faint-border">
               <div>
-                <h3 className="text-sm font-semibold text-ink mb-3">
+                <h3 className="text-sm font-semibold text-ink-black mb-3">
                   Common Applications
                 </h3>
-                <ul className="list-disc pl-5 space-y-2 text-sm text-body">
+                <ul className="list-disc pl-5 space-y-2 text-sm text-slate-ink">
                   {species.applications.map((app) => (
-                    <li key={app} className="leading-relaxed">{app}</li>
+                    <li key={app}>{app}</li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold text-ink mb-3">
+                <h3 className="text-sm font-semibold text-ink-black mb-3">
                   Available Export Grades &amp; Sizes
                 </h3>
-                <ul className="list-disc pl-5 space-y-2 text-sm text-body">
+                <ul className="list-disc pl-5 space-y-2 text-sm text-slate-ink">
                   {species.exportGrades.map((grade) => (
                     <li key={grade}>{grade}</li>
                   ))}
                 </ul>
-                <p className="mt-4 text-xs text-muted font-mono tabular-nums">
+                <p className="mt-4 text-xs text-muted-gray tabular-nums">
                   Standard sizes: {species.standardDimensions.join(' · ')}
                 </p>
               </div>
@@ -230,33 +206,33 @@ export default async function SpeciesDetailPage({
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-16 pt-12 border-t border-ink/10">
-            <h2 className="font-display text-2xl font-semibold text-ink mb-6">
+          <div className="mt-16">
+            <h2 className="text-heading font-semibold text-ink-black mb-6">
               Export Products Available in {species.name}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {relatedProducts.map((prod) => (
                 <div
                   key={prod.id}
-                  className="bg-white border border-ink/10 rounded-sm p-6 flex flex-col justify-between"
+                  className="card p-6 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-xs font-medium text-forest">{prod.category}</span>
-                    <h3 className="mt-1.5 font-display text-xl font-semibold text-ink">
+                    <span className="text-xs font-medium text-ink-black">{prod.category}</span>
+                    <h3 className="mt-1.5 text-heading font-semibold text-ink-black">
                       {prod.name}
                     </h3>
-                    <p className="mt-2 text-sm text-body">{prod.shortDescription}</p>
+                    <p className="mt-2 text-sm text-slate-ink">{prod.shortDescription}</p>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-ink/8 flex items-center justify-between">
+                  <div className="mt-5 pt-4 border-t border-faint-border flex items-center justify-between">
                     <Link
                       href={`/products?category=${encodeURIComponent(prod.category)}`}
-                      className="text-sm font-medium text-ink hover:text-forest"
+                      className="text-sm font-medium text-ink-black hover:underline"
                     >
                       View Specifications
                     </Link>
                     <Link
                       href={`/quote?category=${encodeURIComponent(prod.category)}&species=${encodeURIComponent(species.slug)}`}
-                      className="text-sm font-medium text-forest hover:underline"
+                      className="text-sm font-medium text-ink-black hover:underline"
                     >
                       Request Quote
                     </Link>

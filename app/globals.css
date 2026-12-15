@@ -1,25 +1,39 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Tokens follow src/Design/DESIGN.md.txt */
 @theme {
-  --color-ink: #111916;
-  --color-body: #43504a;
-  --color-muted: #5d6b64;
-  --color-line: #d3dcd6;
-  --color-mist: #eef1ef;
-  --color-forest: #1b4d3e;
-  --color-forest-deep: #13382c;
-  --color-forest-soft: #d5e5dd;
-  --color-spruce: #d7bc99;
-  --color-night: #0f1714;
-  --color-night-body: #b4c0ba;
-  --color-night-muted: #95a49c;
+  --color-canvas-mist: #f2f4f5;
+  --color-pure-white: #ffffff;
+  --color-ink-black: #000000;
+  --color-faint-border: #ebebeb;
+  --color-muted-gray: #787574;
+  --color-cool-stone: #cccccc;
+  --color-shop-violet: #5433eb;
+  --color-slate-ink: #332f2d;
   --color-danger: #991b1b;
-  --color-danger-line: #fecaca;
-  --color-danger-soft: #fef2f2;
 
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
+  --text-xs: 12px;
+  --text-xs--line-height: 1.33;
+  --text-xs--letter-spacing: -0.017em;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.33;
+  --text-sm--letter-spacing: -0.014em;
+  --text-base: 16px;
+  --text-base--line-height: 1.38;
+  --text-base--letter-spacing: -0.031em;
+  --text-heading: 20px;
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.05em;
+
+  --radius-cards: 28px;
+  --radius-pills: 20px;
+  --radius-labels: 12px;
+
+  --shadow-pill: 0 2px 8px 0 rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-arrow: 0 4px 24px 0 rgba(0, 0, 0, 0.12);
+  --shadow-violet: 0 4px 24px 0 rgba(69, 36, 219, 0.34);
 }
 
 @layer base {
@@ -30,26 +44,89 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: var(--color-ink);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--color-canvas-mist);
+    color: var(--color-ink-black);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    letter-spacing: var(--text-base--letter-spacing);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink-black);
+    outline-offset: 2px;
   }
 }
 
-.font-display {
-  font-family: var(--font-display), Georgia, serif;
+@utility page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (width >= 48rem) {
+    padding-inline: 24px;
+  }
 }
 
-.font-sans {
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+@utility card {
+  background-color: var(--color-pure-white);
+  border-radius: var(--radius-cards);
+  box-shadow: var(--shadow-card);
 }
 
-.font-mono {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 20px;
+  border: 1px solid var(--color-faint-border);
+  border-radius: 9999px;
+  background-color: var(--color-pure-white);
+  box-shadow: var(--shadow-pill);
+  color: var(--color-ink-black);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms;
+  &:hover {
+    background-color: var(--color-canvas-mist);
+  }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+@utility pill-selected {
+  background-color: var(--color-ink-black);
+  border-color: var(--color-ink-black);
+  color: var(--color-pure-white);
+  &:hover {
+    background-color: var(--color-slate-ink);
+  }
+}
+
+@utility pill-submit {
+  background-color: var(--color-shop-violet);
+  border-color: var(--color-shop-violet);
+  box-shadow: var(--shadow-violet);
+  color: var(--color-pure-white);
+  &:hover {
+    background-color: var(--color-shop-violet);
+  }
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 9999px;
+  background-color: var(--color-pure-white);
+  color: var(--color-ink-black);
+  &::placeholder {
+    color: var(--color-muted-gray);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

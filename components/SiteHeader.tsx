@@ -3,130 +3,127 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Building2,
+  FileText,
+  House,
+  Mail,
+  Menu,
+  Newspaper,
+  Package,
+  TreePine,
+  X,
+} from 'lucide-react';
+import Wordmark from './Wordmark';
 
 const NAV_LINKS = [
-  { href: '/about', label: 'About' },
-  { href: '/products', label: 'Products' },
-  { href: '/species', label: 'Species' },
-  { href: '/news', label: 'News' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/', label: 'Home', icon: House },
+  { href: '/products', label: 'Products', icon: Package },
+  { href: '/species', label: 'Species', icon: TreePine },
+  { href: '/news', label: 'News', icon: Newspaper },
+  { href: '/about', label: 'About', icon: Building2 },
+  { href: '/contact', label: 'Contact', icon: Mail },
 ];
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+}
+
+function RailLabel({ children }: { children: string }) {
+  return (
+    <span className="pointer-events-none absolute left-full ml-2 px-3 py-1.5 rounded-full bg-ink-black text-pure-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+      {children}
+    </span>
+  );
+}
 
 export default function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white border-b border-ink/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+    <>
+      <nav
+        aria-label="Primary"
+        className="hidden lg:flex fixed inset-y-0 left-0 z-40 w-16 flex-col items-center gap-2 py-4 bg-pure-white"
+      >
+        {NAV_LINKS.map(({ href, label, icon: Icon }) => {
+          const active = isActive(pathname, href);
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? 'page' : undefined}
+              className={`group relative grid place-items-center size-12 rounded-pills hover:bg-canvas-mist ${
+                active ? 'bg-canvas-mist' : ''
+              }`}
+            >
+              <Icon className="size-6" strokeWidth={1.75} />
+              <RailLabel>{label}</RailLabel>
+            </Link>
+          );
+        })}
         <Link
-          href="/"
-          className="font-display text-xl font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+          href="/quote"
+          className="group relative mt-auto grid place-items-center size-12 rounded-pills"
         >
-          Tidemark Timber
+          <span className="grid place-items-center size-8 rounded-full border border-faint-border group-hover:bg-canvas-mist">
+            <FileText className="size-4" />
+          </span>
+          <RailLabel>Request a quote</RailLabel>
         </Link>
+      </nav>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-body"
-        >
-          {NAV_LINKS.map((link) => {
-            const isActive =
-              pathname === link.href || pathname.startsWith(`${link.href}/`);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
-                  isActive
-                    ? 'text-ink font-semibold'
-                    : 'hover:text-ink'
-                }`}
-              >
-                {link.label}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 right-0 -bottom-4 h-[2px] bg-forest"
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+      <Link
+        href="/quote"
+        className="flex items-center justify-center gap-3 min-h-12 px-3 bg-ink-black text-pure-white focus-visible:-outline-offset-4 focus-visible:outline-pure-white"
+      >
+        <span className="text-sm">Request an export quote</span>
+        <span className="hidden sm:inline text-xs text-cool-stone">
+          FOB Vancouver or CIF, within one business day
+        </span>
+        <ArrowRight className="size-4" />
+      </Link>
 
-        {/* Zone 3: 1 Primary Action + Mobile Menu Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
-          <Link
-            href="/quote"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-forest rounded-sm hover:bg-forest-deep transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
-          >
-            Request Quote
+      <header className="page-container">
+        <div className="flex items-center justify-between h-16">
+          <Link href="/" className={pathname === '/' ? 'lg:invisible' : ''}>
+            <Wordmark />
           </Link>
-
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm text-ink hover:bg-mist transition-colors focus-visible:outline-2 focus-visible:outline-forest"
+            className="lg:hidden grid place-items-center size-12 -mr-2 rounded-pills cursor-pointer"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
-      </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-ink/10 bg-white">
-          <nav
-            aria-label="Mobile Navigation"
-            className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1"
-          >
-            <Link
-              href="/"
-              onClick={() => setMobileOpen(false)}
-              className={`px-3 py-3 rounded-sm text-base font-medium transition-colors ${
-                pathname === '/'
-                  ? 'bg-mist text-ink'
-                  : 'text-body hover:bg-mist hover:text-ink'
-              }`}
-            >
-              Home
-            </Link>
-            {NAV_LINKS.map((link) => {
-              const isActive =
-                pathname === link.href || pathname.startsWith(`${link.href}/`);
+        {mobileOpen && (
+          <nav aria-label="Mobile" className="lg:hidden card p-2 mb-4">
+            {NAV_LINKS.map(({ href, label, icon: Icon }) => {
+              const active = isActive(pathname, href);
               return (
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  key={href}
+                  href={href}
                   onClick={() => setMobileOpen(false)}
-                  className={`px-3 py-3 rounded-sm text-base font-medium transition-colors ${
-                    isActive
-                      ? 'bg-mist text-ink'
-                      : 'text-body hover:bg-mist hover:text-ink'
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex items-center gap-3 min-h-12 px-4 rounded-pills ${
+                    active ? 'bg-canvas-mist' : ''
                   }`}
                 >
-                  {link.label}
+                  <Icon className="size-5" />
+                  {label}
                 </Link>
               );
             })}
-            <div className="pt-3 mt-2 border-t border-ink/10">
-              <Link
-                href="/quote"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center w-full px-4 py-3 text-base font-medium text-white bg-forest rounded-sm hover:bg-forest-deep transition-colors"
-              >
-                Request Quote
-              </Link>
-            </div>
           </nav>
-        </div>
-      )}
-    </header>
+        )}
+      </header>
+    </>
   );
 }

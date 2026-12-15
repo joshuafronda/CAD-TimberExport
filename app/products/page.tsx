@@ -11,10 +11,11 @@ export const metadata: Metadata = {
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
 }) {
   const params = await searchParams;
   const initialCategory = params.category || '';
+  const initialQuery = params.q || '';
 
   return (
     <div>
@@ -23,8 +24,12 @@ export default async function ProductsPage({
         directly to compatible Canadian wood species and export quotation forms.
       </PageHeader>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <ProductsCatalog initialCategory={initialCategory} />
+      <section className="page-container pb-16 lg:pb-20">
+        <ProductsCatalog
+          key={`${initialCategory}|${initialQuery}`}
+          initialCategory={initialCategory}
+          initialQuery={initialQuery}
+        />
       </section>
     </div>
   );

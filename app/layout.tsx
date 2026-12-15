@@ -4,28 +4,12 @@ import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 
-// Fonts are bundled in app/fonts (latin, variable weight) so the build
-// never has to download them from Google Fonts. Licenses: app/fonts/*-OFL.txt
-const fraunces = localFont({
-  src: './fonts/fraunces-latin-var.woff2',
-  weight: '500 700',
-  variable: '--font-display',
-  display: 'swap',
-  // Serif font: size the fallback against a serif, as next/font/google did.
-  adjustFontFallback: 'Times New Roman',
-});
-
-const plusJakarta = localFont({
-  src: './fonts/plus-jakarta-sans-latin-var.woff2',
-  weight: '400 700',
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = localFont({
-  src: './fonts/jetbrains-mono-latin-var.woff2',
-  weight: '400 600',
-  variable: '--font-mono',
+// Inter stands in for GT Standard (see src/Design/DESIGN.md.txt). It is bundled so the
+// build never has to download it. License: app/fonts/inter-OFL.txt
+const inter = localFont({
+  src: './fonts/inter-latin-var.woff2',
+  weight: '100 900',
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -80,13 +64,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" className={inter.variable}>
       <body
         suppressHydrationWarning
-        className="font-sans bg-white text-ink min-h-screen flex flex-col"
+        className="min-h-screen flex flex-col lg:pl-16"
       >
         <script
           type="application/ld+json"

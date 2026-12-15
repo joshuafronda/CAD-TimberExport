@@ -3,22 +3,22 @@ import Link from 'next/link';
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-night text-mist">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+    <footer className="bg-ink-black text-pure-white">
+      <div className="page-container py-14 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-pure-white/15">
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="font-display text-3xl font-semibold tracking-tight text-white inline-block"
+              className="text-heading font-semibold text-pure-white inline-block"
             >
               Tidemark Timber
             </Link>
-            <p className="mt-4 text-sm text-night-body leading-relaxed max-w-md">
+            <p className="mt-4 text-sm text-cool-stone max-w-md">
               Canadian softwood and hardwood timber exporter supplying kiln-dried structural lumber,
               architectural Western Red Cedar, and heavy timbers from British Columbia to
               international ports.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-night-muted tracking-wide">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-cool-stone">
               <span>FSC® Chain of Custody</span>
               <span>PEFC Certified</span>
               <span>NLGA Graded</span>
@@ -27,25 +27,25 @@ export default function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-sm font-semibold text-white mb-4">Company</h2>
-            <ul className="space-y-2.5 text-sm text-night-body">
+            <h2 className="text-sm font-semibold text-pure-white mb-4">Company</h2>
+            <ul className="space-y-2.5 text-sm text-cool-stone">
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-pure-white">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="hover:text-white transition-colors">
+                <Link href="/products" className="hover:text-pure-white">
                   Products
                 </Link>
               </li>
               <li>
-                <Link href="/species" className="hover:text-white transition-colors">
+                <Link href="/species" className="hover:text-pure-white">
                   Wood Species
                 </Link>
               </li>
               <li>
-                <Link href="/news" className="hover:text-white transition-colors">
+                <Link href="/news" className="hover:text-pure-white">
                   News &amp; Industry
                 </Link>
               </li>
@@ -53,25 +53,25 @@ export default function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-sm font-semibold text-white mb-4">Export Desk</h2>
-            <ul className="space-y-2.5 text-sm text-night-body">
+            <h2 className="text-sm font-semibold text-pure-white mb-4">Export Desk</h2>
+            <ul className="space-y-2.5 text-sm text-cool-stone">
               <li>
-                <Link href="/quote" className="hover:text-white transition-colors">
+                <Link href="/quote" className="hover:text-pure-white">
                   Request a Quote
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-pure-white">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/products?category=Structural+Lumber" className="hover:text-white transition-colors">
+                <Link href="/products?category=Structural+Lumber" className="hover:text-pure-white">
                   Structural SPF
                 </Link>
               </li>
               <li>
-                <Link href="/species/western-red-cedar" className="hover:text-white transition-colors">
+                <Link href="/species/western-red-cedar" className="hover:text-pure-white">
                   Western Red Cedar
                 </Link>
               </li>
@@ -79,14 +79,14 @@ export default function SiteFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-sm font-semibold text-white mb-4">Vancouver Head Office</h2>
-            <address className="not-italic text-sm text-night-body space-y-2 leading-relaxed">
+            <h2 className="text-sm font-semibold text-pure-white mb-4">Vancouver Head Office</h2>
+            <address className="not-italic text-sm text-cool-stone space-y-2">
               <p>Suite 1420, 401 West Georgia St</p>
               <p>Vancouver, BC V6B 5A1, Canada</p>
               <p className="pt-1">
                 <a
                   href="mailto:exports@tidemarktimber.ca"
-                  className="text-white hover:underline"
+                  className="text-pure-white hover:underline"
                 >
                   exports@tidemarktimber.ca
                 </a>
@@ -96,13 +96,13 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-night-muted">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-cool-stone">
           <p>© {new Date().getFullYear()} Tidemark Timber Export Ltd. Registered in British Columbia, Canada.</p>
           <div className="flex items-center gap-6">
-            <Link href="/sitemap.xml" className="hover:text-white transition-colors">
+            <Link href="/sitemap.xml" className="hover:text-pure-white">
               Sitemap
             </Link>
-            <Link href="/contact" className="hover:text-white transition-colors">
+            <Link href="/contact" className="hover:text-pure-white">
               Trade Terms
             </Link>
           </div>

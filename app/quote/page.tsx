@@ -25,8 +25,8 @@ export default async function QuotePage({
         pricing.
       </PageHeader>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="page-container pb-16 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
           <div className="lg:col-span-8">
             <QuoteRequestForm
               initialCategory={initialCategory}
@@ -35,27 +35,27 @@ export default async function QuotePage({
           </div>
 
           <aside className="lg:col-span-4 space-y-6">
-            <div className="bg-white border border-ink/10 rounded-sm p-6 space-y-5">
-              <h2 className="font-display text-xl font-semibold text-ink">
+            <div className="card p-6 space-y-5">
+              <h2 className="text-heading font-semibold text-ink-black">
                 Quotation Checklist
               </h2>
               <dl className="space-y-4 text-sm">
-                <div className="border-t border-ink/8 pt-3">
-                  <dt className="font-medium text-ink">Standard Container Volume</dt>
-                  <dd className="text-body mt-0.5 font-mono text-xs tabular-nums">
+                <div className="border-t border-faint-border pt-3">
+                  <dt className="font-medium text-ink-black">Standard Container Volume</dt>
+                  <dd className="text-slate-ink mt-0.5 text-xs tabular-nums">
                     40ft HC: 44 – 50 m³ (approx. 19–21 MBF)
                   </dd>
                 </div>
-                <div className="border-t border-ink/8 pt-3">
-                  <dt className="font-medium text-ink">Included Export Documents</dt>
-                  <dd className="text-body mt-0.5 leading-relaxed">
+                <div className="border-t border-faint-border pt-3">
+                  <dt className="font-medium text-ink-black">Included Export Documents</dt>
+                  <dd className="text-slate-ink mt-0.5">
                     Commercial Invoice, Packing Tally, Bill of Lading, ISPM-15 HT Certificate,
                     Certificate of Origin, and FSC/PEFC Chain-of-Custody claim.
                   </dd>
                 </div>
-                <div className="border-t border-ink/8 pt-3">
-                  <dt className="font-medium text-ink">Payment Instruments</dt>
-                  <dd className="text-body mt-0.5 leading-relaxed">
+                <div className="border-t border-faint-border pt-3">
+                  <dt className="font-medium text-ink-black">Payment Instruments</dt>
+                  <dd className="text-slate-ink mt-0.5">
                     Irrevocable Letter of Credit (L/C at sight) or Telegraphic Transfer (TT)
                     against shipping documents.
                   </dd>

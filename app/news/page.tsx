@@ -16,7 +16,7 @@ export default function NewsPage() {
         moisture engineering, and Canadian forestry supply trends.
       </PageHeader>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="page-container pb-16 lg:pb-20">
         <NewsDirectory />
       </section>
     </div>

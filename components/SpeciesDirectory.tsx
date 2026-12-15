@@ -2,10 +2,10 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, ArrowRight } from 'lucide-react';
 import { SPECIES } from '@/lib/timber-data';
-import { textOnSwatch } from '@/lib/utils';
-import WoodGrain from './WoodGrain';
+import FilterPills from './FilterPills';
+import SearchPill from './SearchPill';
+import SpeciesImage from './SpeciesImage';
 
 const CLASSIFICATIONS = ['All Species', 'Softwood', 'Hardwood'] as const;
 
@@ -30,139 +30,76 @@ export default function SpeciesDirectory() {
   }, [classification, query]);
 
   return (
-    <div className="space-y-10">
-      {/* Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-ink/10">
-        <div
-          role="tablist"
-          aria-label="Filter wood species by classification"
-          className="inline-flex items-center gap-1 bg-mist rounded-sm self-start"
-        >
-          {CLASSIFICATIONS.map((item) => {
-            const active = classification === item;
-            return (
-              <button
-                key={item}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setClassification(item)}
-                className={`px-3.5 py-2.5 text-sm font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  active
-                    ? 'bg-forest text-white'
-                    : 'text-body hover:text-ink'
-                }`}
-              >
-                {item}
-              </button>
-            );
-          })}
-        </div>
+    <div className="space-y-6">
+      <form role="search" onSubmit={(e) => e.preventDefault()} className="max-w-xl">
+        <SearchPill
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search species or uses"
+          aria-label="Search wood species"
+        />
+      </form>
+      <FilterPills
+        label="Filter wood species by classification"
+        options={CLASSIFICATIONS}
+        selected={classification}
+        onSelect={setClassification}
+      />
 
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search species..."
-            aria-label="Search wood species"
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-ink/15 rounded-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest"
-          />
-        </div>
-      </div>
-
-      {/* Directory Grid */}
       {filteredSpecies.length === 0 ? (
-        <div className="bg-white border border-ink/10 rounded-sm p-12 text-center">
-          <p className="text-base font-medium text-ink">
-            No wood species matched &ldquo;{query}&rdquo;.
-          </p>
+        <div className="card p-10 text-center">
+          <p>No wood species matched your search.</p>
           <button
             type="button"
             onClick={() => {
               setClassification('All Species');
               setQuery('');
             }}
-            className="mt-4 px-4 py-2 text-sm font-medium text-forest bg-mist rounded-sm hover:bg-line transition-colors cursor-pointer"
+            className="pill mt-4"
           >
-            Show All Species
+            Show all species
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filteredSpecies.map((sp) => (
-            <article
-              key={sp.slug}
-              className="bg-white border border-ink/10 rounded-sm overflow-hidden flex flex-col justify-between transition-colors hover:border-forest/40"
-            >
-              <div>
-                <div
-                  className={`relative h-44 overflow-hidden ${textOnSwatch(sp.swatchHex)}`}
-                  style={{ backgroundColor: sp.swatchHex }}
-                >
-                  <WoodGrain offset={SPECIES.indexOf(sp)} />
-                </div>
-
-                <div className="p-6">
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <span className="font-medium text-forest">{sp.classification}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{sp.originRegion}</span>
+            <article key={sp.slug} className="card p-2 flex flex-col">
+              <SpeciesImage
+                species={sp}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+              />
+              <div className="flex flex-col flex-1 px-3 pt-4 pb-3">
+                <h2 className="text-heading font-semibold">{sp.name}</h2>
+                <p className="mt-0.5 text-sm text-muted-gray">
+                  <i>{sp.scientificName}</i>, {sp.originRegion}
+                </p>
+                <p className="mt-3 text-sm text-slate-ink">{sp.summary}</p>
+                <dl className="mt-4 mb-5 grid grid-cols-2 gap-3 text-sm">
+                  <div>
+                    <dt className="text-xs text-muted-gray">Janka hardness</dt>
+                    <dd>{sp.metrics.jankaHardness}</dd>
                   </div>
-
-                  <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
-                    {sp.name}
-                  </h2>
-                  <p className="text-xs italic text-muted mt-0.5">
-                    {sp.scientificName}
-                  </p>
-
-                  <p className="mt-3 text-sm text-body leading-relaxed">
-                    {sp.summary}
-                  </p>
-
-                  <dl className="mt-5 pt-4 border-t border-ink/8 grid grid-cols-2 gap-3 text-xs">
-                    <div>
-                      <dt className="text-muted">Janka Hardness</dt>
-                      <dd className="font-mono text-ink font-medium tabular-nums mt-0.5">
-                        {sp.metrics.jankaHardness}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-muted">Moisture Target</dt>
-                      <dd className="font-mono text-ink font-medium tabular-nums mt-0.5">
-                        {sp.metrics.moistureTarget}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-muted">Kiln-Dried Density</dt>
-                      <dd className="font-mono text-ink font-medium tabular-nums mt-0.5">
-                        {sp.metrics.kilnDensity}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-muted">Grain</dt>
-                      <dd className="text-ink font-medium mt-0.5">{sp.grainNote}</dd>
-                    </div>
-                  </dl>
+                  <div>
+                    <dt className="text-xs text-muted-gray">Moisture target</dt>
+                    <dd>{sp.metrics.moistureTarget}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-muted-gray">Kiln-dried density</dt>
+                    <dd>{sp.metrics.kilnDensity}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-muted-gray">Grain</dt>
+                    <dd>{sp.grainNote}</dd>
+                  </div>
+                </dl>
+                <div className="mt-auto flex flex-wrap gap-2">
+                  <Link href={`/species/${sp.slug}`} className="pill">
+                    Species sheet
+                  </Link>
+                  <Link href={`/quote?species=${encodeURIComponent(sp.slug)}`} className="pill">
+                    Get a quote
+                  </Link>
                 </div>
-              </div>
-
-              <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-ink/6">
-                <Link
-                  href={`/species/${sp.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:text-forest-deep transition-colors py-2"
-                >
-                  <span>Full Species Sheet</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href={`/quote?species=${encodeURIComponent(sp.slug)}`}
-                  className="text-xs font-medium text-body hover:text-ink py-2"
-                >
-                  Request Quote
-                </Link>
               </div>
             </article>
           ))}

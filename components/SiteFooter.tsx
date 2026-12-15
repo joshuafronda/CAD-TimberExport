@@ -11,7 +11,7 @@ export default function SiteFooter() {
               href="/"
               className="font-display text-2xl font-semibold tracking-tight text-white inline-block"
             >
-              Boreal Ridge
+              Tidemark Timber
             </Link>
             <p className="mt-4 text-sm text-[#b4c0ba] leading-relaxed max-w-md">
               Canadian softwood and hardwood timber exporter supplying kiln-dried structural lumber,
@@ -88,10 +88,10 @@ export default function SiteFooter() {
               <p>Vancouver, BC V6B 5A1, Canada</p>
               <p className="pt-1">
                 <a
-                  href="mailto:exports@borealridgetimber.ca"
+                  href="mailto:exports@tidemarktimber.ca"
                   className="text-white hover:underline"
                 >
-                  exports@borealridgetimber.ca
+                  exports@tidemarktimber.ca
                 </a>
               </p>
               <p className="tabular-nums">+1 (604) 555-0194</p>
@@ -100,7 +100,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#95a49c]">
-          <p>© {new Date().getFullYear()} Boreal Ridge Timber Export Ltd. Registered in British Columbia, Canada.</p>
+          <p>© {new Date().getFullYear()} Tidemark Timber Export Ltd. Registered in British Columbia, Canada.</p>
           <div className="flex items-center gap-6">
             <Link href="/sitemap.xml" className="hover:text-white transition-colors">
               Sitemap

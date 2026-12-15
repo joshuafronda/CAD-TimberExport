@@ -7,7 +7,7 @@ import SafeImage from '@/components/SafeImage';
 export const metadata: Metadata = {
   title: 'About Us – Canadian Forestry Heritage & Export Capabilities',
   description:
-    'Learn about Boreal Ridge Timber’s British Columbia mill partnerships, NLGA quality grading, kiln-drying precision, and global ocean freight logistics.',
+    'Learn about Tidemark Timber’s British Columbia mill partnerships, NLGA quality grading, kiln-drying precision, and global ocean freight logistics.',
 };
 
 const CORE_VALUES = [
@@ -60,13 +60,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <div className="max-w-3xl">
             <p className="text-xs font-medium text-[#1b4d3e] mb-3">
-              About Boreal Ridge Timber
+              About Tidemark Timber
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#111916] tracking-tight leading-tight text-balance">
               Connecting Canadian sustainable forests with global builders.
             </h1>
             <p className="mt-5 text-base sm:text-lg text-[#4a5651] leading-relaxed">
-              Headquartered in Vancouver, British Columbia, Boreal Ridge Timber Export Ltd. bridges
+              Headquartered in Vancouver, British Columbia, Tidemark Timber Export Ltd. bridges
               regional sawmills in BC’s Interior and Coast with international lumber importers,
               mass-timber engineers, and architectural joinery manufacturers.
             </p>
@@ -80,7 +80,7 @@ export default function AboutPage() {
           <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-[400px] rounded-xl overflow-hidden border border-[#111916]/10 bg-[#eef1ef]">
             <SafeImage
               src={MEDIA.aboutSawmillOperations}
-              alt="Boreal Ridge Timber sawmill grading and kiln-drying facility in British Columbia"
+              alt="Tidemark Timber sawmill grading and kiln-drying facility in British Columbia"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -95,7 +95,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#4a5651] leading-relaxed">
                 Founded to simplify international procurement of Canadian softwood and hardwood
-                fibre, Boreal Ridge consolidates production across family-owned coastal and interior
+                fibre, Tidemark consolidates production across family-owned coastal and interior
                 sawmills alongside dedicated Vancouver port reload yards.
               </p>
               <p className="mt-3 text-sm sm:text-base text-[#4a5651] leading-relaxed">

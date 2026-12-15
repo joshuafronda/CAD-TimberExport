@@ -64,11 +64,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const referenceId = `BRT-${new Date().getFullYear()}-${Math.floor(
+    const referenceId = `TMT-${new Date().getFullYear()}-${Math.floor(
       100000 + Math.random() * 900000
     )}`;
 
-    const notificationTarget = 'exports@borealridgetimber.ca';
+    const notificationTarget = 'exports@tidemarktimber.ca';
     const receivedAt = new Date().toISOString();
 
     // Structured server log for export desk processing / SMTP relay integration

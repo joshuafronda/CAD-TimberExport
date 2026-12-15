@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const rawBaseUrl =
     process.env.APP_URL ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
-    'https://borealridgetimber.ca';
+    'https://tidemarktimber.ca';
   const baseUrl = rawBaseUrl.startsWith('http') ? rawBaseUrl : `https://${rawBaseUrl}`;
   const now = new Date();
 

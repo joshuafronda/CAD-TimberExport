@@ -25,7 +25,7 @@ export default function SiteHeader() {
           href="/"
           className="font-display text-xl font-semibold tracking-tight text-[#111916] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1b4d3e]"
         >
-          Boreal Ridge
+          Tidemark Timber
         </Link>
 
         {/* Zone 2: 5 concise single-line text nav links */}

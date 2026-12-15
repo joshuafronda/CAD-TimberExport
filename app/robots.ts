@@ -4,7 +4,7 @@ export default function robots(): MetadataRoute.Robots {
   const rawBaseUrl =
     process.env.APP_URL ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
-    'https://borealridgetimber.ca';
+    'https://tidemarktimber.ca';
   const baseUrl = rawBaseUrl.startsWith('http') ? rawBaseUrl : `https://${rawBaseUrl}`;
   return {
     rules: {

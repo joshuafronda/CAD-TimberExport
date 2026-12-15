@@ -32,28 +32,28 @@ const jetbrainsMono = localFont({
 const rawBaseUrl =
   process.env.APP_URL ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
-  'https://borealridgetimber.ca';
+  'https://tidemarktimber.ca';
 const baseUrl = rawBaseUrl.startsWith('http') ? rawBaseUrl : `https://${rawBaseUrl}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Boreal Ridge Timber – Canadian Lumber & Timber Exporter',
-    template: '%s | Boreal Ridge Timber',
+    default: 'Tidemark Timber – Canadian Lumber & Timber Exporter',
+    template: '%s | Tidemark Timber',
   },
   description:
     'Exporting FSC and PEFC certified Canadian softwood, Western Red Cedar, Douglas Fir, and kiln-dried hardwood lumber from British Columbia to global ports.',
   openGraph: {
-    title: 'Boreal Ridge Timber – Canadian Lumber & Timber Exporter',
+    title: 'Tidemark Timber – Canadian Lumber & Timber Exporter',
     description:
       'Exporting FSC and PEFC certified Canadian softwood, Western Red Cedar, Douglas Fir, and kiln-dried hardwood lumber from British Columbia to global ports.',
     type: 'website',
-    siteName: 'Boreal Ridge Timber',
+    siteName: 'Tidemark Timber',
     locale: 'en_CA',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Boreal Ridge Timber – Canadian Lumber & Timber Exporter',
+    title: 'Tidemark Timber – Canadian Lumber & Timber Exporter',
     description:
       'FSC & PEFC certified Canadian structural lumber, Western Red Cedar, and heavy timbers shipped worldwide from Vancouver, BC.',
   },
@@ -63,9 +63,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Boreal Ridge Timber Export Ltd.',
+    name: 'Tidemark Timber Export Ltd.',
     url: baseUrl,
-    email: 'exports@borealridgetimber.ca',
+    email: 'exports@tidemarktimber.ca',
     telephone: '+1-604-555-0194',
     address: {
       '@type': 'PostalAddress',

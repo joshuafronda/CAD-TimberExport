@@ -6,7 +6,7 @@ import ContactForm from '@/components/ContactForm';
 export const metadata: Metadata = {
   title: 'Contact Us – Vancouver Export Desk & Mill Operations',
   description:
-    'Contact Boreal Ridge Timber Export Ltd. in Vancouver and Prince George, British Columbia for international lumber trade, documentation, and logistics inquiries.',
+    'Contact Tidemark Timber Export Ltd. in Vancouver and Prince George, British Columbia for international lumber trade, documentation, and logistics inquiries.',
 };
 
 export default function ContactPage() {
@@ -18,7 +18,7 @@ export default function ContactPage() {
             Canadian Export Trade Desk
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#111916] tracking-tight text-balance max-w-3xl">
-            Contact Boreal Ridge Timber
+            Contact Tidemark Timber
           </h1>
           <p className="mt-4 text-base text-[#4a5651] leading-relaxed max-w-2xl">
             Reach our Vancouver export traders for vessel schedules, EUDR/FSC documentation, or
@@ -50,10 +50,10 @@ export default function ContactPage() {
                 <div>
                   <span className="block text-xs text-[#5d6b64]">Export Sales &amp; Quotations</span>
                   <a
-                    href="mailto:exports@borealridgetimber.ca"
+                    href="mailto:exports@tidemarktimber.ca"
                     className="font-medium text-[#1b4d3e] hover:underline"
                   >
-                    exports@borealridgetimber.ca
+                    exports@tidemarktimber.ca
                   </a>
                 </div>
                 <div>

@@ -4,7 +4,7 @@ import NewsDirectory from '@/components/NewsDirectory';
 export const metadata: Metadata = {
   title: 'News & Industry Updates – Export Logistics & Sustainability',
   description:
-    'Read market dispatches, Port of Vancouver freight updates, EUDR geolocation compliance briefs, and kiln-drying insights from Boreal Ridge Timber.',
+    'Read market dispatches, Port of Vancouver freight updates, EUDR geolocation compliance briefs, and kiln-drying insights from Tidemark Timber.',
 };
 
 export default function NewsPage() {

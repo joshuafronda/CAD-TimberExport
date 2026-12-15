@@ -35,7 +35,7 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-6 text-base sm:text-lg text-[#4a5651] leading-relaxed max-w-xl">
-                Boreal Ridge Timber exports kiln-dried softwood framing lumber, clear Western Red
+                Tidemark Timber exports kiln-dried softwood framing lumber, clear Western Red
                 Cedar, and Canadian hardwood millwork directly from certified British Columbia
                 mills to buyers across Asia, Europe, and the Middle East.
               </p>
@@ -91,7 +91,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium text-[#1b4d3e] mb-3">Why Boreal Ridge Timber</p>
+            <p className="text-xs font-medium text-[#1b4d3e] mb-3">Why Tidemark Timber</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111916] tracking-tight leading-tight text-balance">
               Direct mill relationships, verifiable chain of custody.
             </h2>

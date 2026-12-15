@@ -4,7 +4,7 @@ import QuoteRequestForm from '@/components/QuoteRequestForm';
 export const metadata: Metadata = {
   title: 'Request an Export Quote – FOB Vancouver & CIF Pricing',
   description:
-    'Request an international timber export quotation from Boreal Ridge Timber. Specify wood species, product category, volume in cubic meters, and destination port.',
+    'Request an international timber export quotation from Tidemark Timber. Specify wood species, product category, volume in cubic meters, and destination port.',
 };
 
 export default async function QuotePage({

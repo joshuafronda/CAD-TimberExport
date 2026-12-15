@@ -50,7 +50,7 @@ export default async function SpeciesDetailPage({
     category: `${species.classification} Export Timber`,
     brand: {
       '@type': 'Brand',
-      name: 'Boreal Ridge Timber',
+      name: 'Tidemark Timber',
     },
   };
 

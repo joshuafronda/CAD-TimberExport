@@ -55,7 +55,7 @@ export default async function NewsArticlePage({
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Boreal Ridge Timber Export Ltd.',
+      name: 'Tidemark Timber Export Ltd.',
     },
   };
 

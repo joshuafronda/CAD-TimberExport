@@ -450,7 +450,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     body: [
       'Export timber shippers operating out of British Columbia’s Lower Mainland are entering the late-autumn shipping window with noticeably steadier container turnaround times than recorded earlier in the year. Improved rail car cycle velocity from Prince George and Kamloops reload facilities has reduced terminal staging backlogs by nearly 22%.',
-      'At Boreal Ridge Timber, our dedicated Vancouver consolidation yard maintains pre-cleared buffer inventory for high-demand 40ft High Cube bookings. This allows international importers in Japan, South Korea, and the Middle East to secure predictable vessel cutoffs even during peak winter weather advisories.',
+      'At Tidemark Timber, our dedicated Vancouver consolidation yard maintains pre-cleared buffer inventory for high-demand 40ft High Cube bookings. This allows international importers in Japan, South Korea, and the Middle East to secure predictable vessel cutoffs even during peak winter weather advisories.',
       'For European and Mediterranean destinations routed via East Coast rail-to-port or Panama Canal container loops, advance 21-day booking notices remain recommended. Our logistics desk coordinates complete ISPM-15 heat-treatment logs alongside digital bills of lading so customs brokers can initiate pre-arrival clearance before vessel berthing.',
     ],
   },
@@ -465,7 +465,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     authorRole: 'VP of Forestry & Compliance',
     imageKey: 'speciesForestHarvest',
     excerpt:
-      'How Boreal Ridge Timber provides polygon GPS harvest coordinates and verified PEFC/FSC Due Diligence Statements for every European Union shipment.',
+      'How Tidemark Timber provides polygon GPS harvest coordinates and verified PEFC/FSC Due Diligence Statements for every European Union shipment.',
     keyTakeaways: [
       'Every export parcel destined for EU ports ships with verifiable cutblock polygon geolocation files.',
       'British Columbia’s provincial forest tenure laws mandate full reforestation within 24 months of harvest.',
@@ -473,7 +473,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     body: [
       'International timber buyers in Germany, the Netherlands, France, and Belgium now face strict digital traceability requirements under the European Union Deforestation Regulation (EUDR). Importers must demonstrate that wood products originate from land free of deforestation after December 31, 2020, backed by exact geographic coordinates.',
-      'Because Canadian forestry operates under comprehensive public land governance and audited Chain-of-Custody certification, British Columbia softwoods and Eastern Canadian hardwoods are uniquely positioned to meet EUDR documentation effortlessly. Boreal Ridge Timber embeds cutblock tenure IDs, harvest date ranges, and GeoJSON polygon coordinates directly inside each export documentation packet.',
+      'Because Canadian forestry operates under comprehensive public land governance and audited Chain-of-Custody certification, British Columbia softwoods and Eastern Canadian hardwoods are uniquely positioned to meet EUDR documentation effortlessly. Tidemark Timber embeds cutblock tenure IDs, harvest date ranges, and GeoJSON polygon coordinates directly inside each export documentation packet.',
       'Beyond compliance paperwork, sustainable regeneration remains core to our supply chain. Across our partner tenures, an average of three seedlings—native Douglas Fir, Spruce, and Cedar—are planted for every mature tree harvested, preserving watershed biodiversity and long-term carbon sequestration.',
     ],
   },
@@ -496,7 +496,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     body: [
       'Lumber that performs flawlessly in British Columbia can experience dimensional movement or transit staining if kiln schedules ignore the environmental extremes of ocean freight. Inside a sealed steel container crossing the Pacific or Indian Ocean, daytime hull temperatures can exceed 48°C before cooling rapidly at night.',
-      'To protect parcel integrity, Boreal Ridge Timber separates structural framing runs from architectural clear millwork during kiln conditioning. Structural SPF and Hemlock are dried to a uniform ≤ 19% (or 15% JAS), while architectural Western Red Cedar and hardwood joinery stocks undergo multi-stage equalization down to 10%–12% and 7%–9%, respectively.',
+      'To protect parcel integrity, Tidemark Timber separates structural framing runs from architectural clear millwork during kiln conditioning. Structural SPF and Hemlock are dried to a uniform ≤ 19% (or 15% JAS), while architectural Western Red Cedar and hardwood joinery stocks undergo multi-stage equalization down to 10%–12% and 7%–9%, respectively.',
       'Before loading, every container floor receives desiccant strips calibrated to cargo weight, and heavy timber cross-sections receive double-coat wax end sealing. The result is bright, flat, stain-free lumber ready for immediate planing or installation upon arrival.',
     ],
   },
@@ -519,7 +519,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     body: [
       'Global building codes increasingly incentivize low-embodied-carbon structural materials for schools, offices, and multi-family housing. As Cross-Laminated Timber (CLT) and glulam fabricators expand capacity in Japan, Austria, and the United Kingdom, demand for consistent, high-stiffness Coastal Douglas Fir lamstock continues to strengthen.',
-      'Boreal Ridge Timber supplies dedicated lamstock tallies milled to tight dimensional tolerances (±0.5 mm thickness variance) and pre-tested for moisture uniformity. By partnering directly with coastal BC sawmills, we guarantee uninterrupted quarterly volume commitments rather than spot-market volatility.',
+      'Tidemark Timber supplies dedicated lamstock tallies milled to tight dimensional tolerances (±0.5 mm thickness variance) and pre-tested for moisture uniformity. By partnering directly with coastal BC sawmills, we guarantee uninterrupted quarterly volume commitments rather than spot-market volatility.',
     ],
   },
 ];

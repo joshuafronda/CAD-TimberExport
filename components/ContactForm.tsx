@@ -64,7 +64,7 @@ export default function ContactForm() {
               Message Received
             </h3>
             <p className="mt-2 text-sm text-[#4a5651] leading-relaxed">
-              Thank you for contacting Boreal Ridge Timber. Our Vancouver office has received your
+              Thank you for contacting Tidemark Timber. Our Vancouver office has received your
               inquiry (Reference{' '}
               <span className="font-mono font-semibold text-[#111916]">{referenceId}</span>) and
               will reply within one business day.

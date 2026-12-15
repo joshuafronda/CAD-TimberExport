@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import FirebaseAnalytics from '@/components/FirebaseAnalytics';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import { SITE_URL } from '@/lib/site-url';
 
 // Inter stands in for GT Standard (see src/Design/DESIGN.md.txt). It is bundled so the
 // build never has to download it. License: app/fonts/inter-OFL.txt
@@ -13,14 +15,10 @@ const inter = localFont({
   display: 'swap',
 });
 
-const rawBaseUrl =
-  process.env.APP_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
-  'https://tidemarktimber.ca';
-const baseUrl = rawBaseUrl.startsWith('http') ? rawBaseUrl : `https://${rawBaseUrl}`;
-
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(SITE_URL),
+  // Demo site: keep it out of search results. Also set in firebase.json.
+  robots: { index: false, follow: false },
   title: {
     default: 'Tidemark Timber – Canadian Lumber & Timber Exporter',
     template: '%s | Tidemark Timber',
@@ -48,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Tidemark Timber Export Ltd.',
-    url: baseUrl,
+    url: SITE_URL,
     email: 'exports@tidemarktimber.ca',
     telephone: '+1-604-555-0194',
     address: {
@@ -76,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <FirebaseAnalytics />
       </body>
     </html>
   );

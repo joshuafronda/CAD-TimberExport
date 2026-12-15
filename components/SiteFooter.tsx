@@ -97,7 +97,10 @@ export default function SiteFooter() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-cool-stone">
-          <p>© {new Date().getFullYear()} Tidemark Timber Export Ltd. Registered in British Columbia, Canada.</p>
+          <div className="space-y-1">
+            <p>© {new Date().getFullYear()} Tidemark Timber Export Ltd. Registered in British Columbia, Canada.</p>
+            <p>Demo site. Company details, figures and contact information are samples.</p>
+          </div>
           <div className="flex items-center gap-6">
             <Link href="/sitemap.xml" className="hover:text-pure-white">
               Sitemap

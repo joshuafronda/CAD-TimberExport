@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, AlertCircle, Send, Loader2 } from 'lucide-react';
+import DemoFormSubmit from './DemoFormSubmit';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -11,9 +11,7 @@ export default function ContactForm() {
     subject: 'General Export Inquiry',
     message: '',
   });
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [referenceId, setReferenceId] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -22,91 +20,16 @@ export default function ContactForm() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('submitting');
-    setErrorMessage('');
-
-    try {
-      const res = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'contact',
-          ...formData,
-        }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        setStatus('error');
-        setErrorMessage(data.error || 'Unable to send your message.');
-        return;
-      }
-
-      setStatus('success');
-      setReferenceId(data.referenceId);
-    } catch {
-      setStatus('error');
-      setErrorMessage('Network error while sending message. Please try again.');
-    }
+    setSubmitted(true);
   };
-
-  if (status === 'success') {
-    return (
-      <div className="card p-8">
-        <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-pills bg-canvas-mist text-ink-black flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-heading font-semibold text-ink-black">
-              Message Received
-            </h3>
-            <p className="mt-2 text-sm text-slate-ink">
-              Thank you for contacting Tidemark Timber. Our Vancouver office has received your
-              inquiry (Reference{' '}
-              <span className="font-semibold text-ink-black">{referenceId}</span>) and
-              will reply within one business day.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setStatus('idle');
-                setFormData({
-                  fullName: '',
-                  email: '',
-                  companyName: '',
-                  subject: 'General Export Inquiry',
-                  message: '',
-                });
-              }}
-              className="pill mt-5"
-            >
-              Send Another Message
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <form
       onSubmit={handleSubmit}
       className="card p-6 sm:p-8 space-y-5"
-      noValidate
     >
-      {status === 'error' && (
-        <div
-          role="alert"
-          className="flex items-start gap-3 p-4 rounded-pills bg-pure-white border border-danger text-danger text-sm"
-        >
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-          <span>{errorMessage}</span>
-        </div>
-      )}
-
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="contact-name" className="block text-sm font-medium text-ink-black mb-1.5">
@@ -192,23 +115,7 @@ export default function ContactForm() {
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={status === 'submitting'}
-        className="pill pill-submit"
-      >
-        {status === 'submitting' ? (
-          <>
-            <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Sending Message...</span>
-          </>
-        ) : (
-          <>
-            <Send className="w-4 h-4" />
-            <span>Send Message</span>
-          </>
-        )}
-      </button>
+      <DemoFormSubmit label="Send Message" submitted={submitted} />
     </form>
   );
 }

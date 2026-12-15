@@ -1,7 +1,7 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import ProductsCatalog from '@/components/ProductsCatalog';
+import ProductsCatalog, { ProductsCatalogFromUrl } from '@/components/ProductsCatalog';
 import PageHeader from '@/components/PageHeader';
-import { firstParam } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Export Timber Products – Structural Lumber, Clears & Millwork',
@@ -9,15 +9,7 @@ export const metadata: Metadata = {
     'Browse Canadian export timber product categories including kiln-dried SPF structural lumber, Western Red Cedar architectural clears, heavy timbers, and ISPM-15 packaging stock.',
 };
 
-export default async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string | string[]; q?: string | string[] }>;
-}) {
-  const params = await searchParams;
-  const initialCategory = firstParam(params.category);
-  const initialQuery = firstParam(params.q);
-
+export default function ProductsPage() {
   return (
     <div>
       <PageHeader title="Timber Products Milled to International Grade Standards">
@@ -26,11 +18,9 @@ export default async function ProductsPage({
       </PageHeader>
 
       <section className="page-container pb-16 lg:pb-20">
-        <ProductsCatalog
-          key={`${initialCategory}|${initialQuery}`}
-          initialCategory={initialCategory}
-          initialQuery={initialQuery}
-        />
+        <Suspense fallback={<ProductsCatalog />}>
+          <ProductsCatalogFromUrl />
+        </Suspense>
       </section>
     </div>
   );

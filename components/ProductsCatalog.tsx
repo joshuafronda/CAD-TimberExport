@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { PRODUCTS, SPECIES, type TimberProduct } from '@/lib/timber-data';
 import { MEDIA } from '@/lib/media';
 import FilterPills from './FilterPills';
@@ -152,5 +153,17 @@ export default function ProductsCatalog({
         </div>
       )}
     </div>
+  );
+}
+
+/** The catalog, opened on the ?category= and ?q= in the page address. */
+export function ProductsCatalogFromUrl() {
+  const params = useSearchParams();
+  return (
+    <ProductsCatalog
+      key={params.toString()}
+      initialCategory={params.get('category') ?? ''}
+      initialQuery={params.get('q') ?? ''}
+    />
   );
 }

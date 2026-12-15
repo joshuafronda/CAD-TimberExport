@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, AlertCircle, Send, Loader2 } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
 import { PRODUCTS, SPECIES } from '@/lib/timber-data';
+import DemoFormSubmit from './DemoFormSubmit';
 
 interface QuoteRequestFormProps {
   initialCategory?: string;
@@ -41,12 +42,7 @@ export default function QuoteRequestForm({
     message: '',
   });
 
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [confirmation, setConfirmation] = useState<{
-    referenceId: string;
-    dispatchedTo: string;
-  } | null>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -55,114 +51,16 @@ export default function QuoteRequestForm({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('submitting');
-    setErrorMessage('');
-
-    try {
-      const res = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'quote',
-          ...formData,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        setStatus('error');
-        setErrorMessage(data.error || 'Unable to submit your quotation request.');
-        return;
-      }
-
-      setStatus('success');
-      setConfirmation({
-        referenceId: data.referenceId,
-        dispatchedTo: data.dispatchedTo,
-      });
-    } catch {
-      setStatus('error');
-      setErrorMessage('Network error while submitting your inquiry. Please try again.');
-    }
+    setSubmitted(true);
   };
-
-  if (status === 'success' && confirmation) {
-    return (
-      <div className="card p-8 sm:p-10">
-        <div className="flex items-start gap-4">
-          <div className="w-11 h-11 rounded-pills bg-canvas-mist text-ink-black flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-medium text-ink-black mb-1">
-              Quotation Request Submitted
-            </p>
-            <h3 className="text-heading font-semibold text-ink-black">
-              Thank you, {formData.fullName}.
-            </h3>
-            <p className="mt-2 text-sm text-slate-ink max-w-xl">
-              Your export quotation inquiry has been logged and an email notification has been
-              dispatched to our Vancouver Export Desk at{' '}
-              <span className="font-medium text-ink-black">{confirmation.dispatchedTo}</span>. A
-              senior timber trader will respond within one business day with FOB/CIF vessel pricing
-              and mill availability.
-            </p>
-
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-canvas-mist rounded-pills text-sm">
-              <div>
-                <span className="block text-xs text-slate-ink">Reference Number</span>
-                <span className="font-semibold text-ink-black tabular-nums">
-                  {confirmation.referenceId}
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs text-slate-ink">Selected Species</span>
-                <span className="font-medium text-ink-black">{formData.woodSpecies}</span>
-              </div>
-              <div>
-                <span className="block text-xs text-slate-ink">Requested Volume</span>
-                <span className="font-medium text-ink-black">{formData.quantity}</span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setStatus('idle');
-                setConfirmation(null);
-                setFormData((prev) => ({ ...prev, quantity: '', message: '' }));
-              }}
-              className="pill mt-6 max-w-full whitespace-normal"
-            >
-              Submit Another Quote Inquiry
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <form
       onSubmit={handleSubmit}
       className="card p-6 sm:p-8 lg:p-10 space-y-8"
-      noValidate
     >
-      {status === 'error' && (
-        <div
-          role="alert"
-          className="flex items-start gap-3 p-4 rounded-pills bg-pure-white border border-danger text-danger text-sm"
-        >
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-          <div>
-            <span className="font-semibold">Submission Error: </span>
-            <span>{errorMessage}</span>
-          </div>
-        </div>
-      )}
-
       {/* Section 1: Customer & Company Details */}
       <div>
         <h2 className="text-heading font-semibold text-ink-black pb-3 border-b border-faint-border">
@@ -361,28 +259,19 @@ export default function QuoteRequestForm({
         </div>
       </div>
 
-      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-xs text-muted-gray">
-          Direct export email notification will be dispatched to our Vancouver Trade Desk.
-        </p>
-        <button
-          type="submit"
-          disabled={status === 'submitting'}
-          className="pill pill-submit"
-        >
-          {status === 'submitting' ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Sending Inquiry...</span>
-            </>
-          ) : (
-            <>
-              <Send className="w-4 h-4" />
-              <span>Submit Quotation Request</span>
-            </>
-          )}
-        </button>
-      </div>
+      <DemoFormSubmit label="Submit Quotation Request" submitted={submitted} />
     </form>
+  );
+}
+
+/** The form, pre-filled from the ?category= and ?species= in the page address. */
+export function QuoteRequestFormFromUrl() {
+  const params = useSearchParams();
+  return (
+    <QuoteRequestForm
+      key={params.toString()}
+      initialCategory={params.get('category') ?? ''}
+      initialSpecies={params.get('species') ?? ''}
+    />
   );
 }

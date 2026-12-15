@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   },
   // Allow access to remote image placeholder.
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -19,7 +20,8 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  output: process.env.VERCEL ? undefined : 'standalone',
+  // Plain files in out/, served by Firebase Hosting (no server).
+  output: 'export',
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.

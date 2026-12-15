@@ -1,0 +1,6 @@
+suppressions:
+  - tool: gitleaks
+    path: "lib/firebase.ts"
+    rule: "gcp-api-key"
+    reason: "Firebase web config key, public by design and sent to every browser"
+    expires: 2027-06-15
